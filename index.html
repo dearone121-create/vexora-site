@@ -3,225 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VEXORA (VXR) — Token Information</title>
-  <meta name="description" content="Official information page for VEXORA (VXR), an ERC-20 token on Ethereum.">
+  <title>VEXORA (VXR) — Ethereum ERC-20</title>
+  <meta name="description" content="Official information about the VEXORA VXR token deployed on Ethereum.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <meta name="theme-color" content="#071426">
-
   <style>
-    :root {
-      --bg: #071426;
-      --panel: #10243d;
-      --line: #294765;
-      --blue: #73d5ff;
-      --muted: #b7c8dc;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at 75% 0%, #17436b 0, transparent 38%), var(--bg);
-      color: #f5f8ff;
-      font: 16px/1.65 system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: auto;
-      padding: 38px 22px 70px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand img {
-      width: 54px;
-      height: 54px;
-    }
-
-    .brand strong {
-      letter-spacing: .13em;
-    }
-
-    .tag {
-      color: var(--blue);
-      font-size: .82rem;
-      letter-spacing: .2em;
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 9vw, 5.6rem);
-      line-height: 1;
-      margin: 55px 0 8px;
-      letter-spacing: .04em;
-    }
-
-    .lead {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 1.13rem;
-    }
-
-    .card {
-      margin-top: 28px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(16, 36, 61, .86);
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      color: var(--blue);
-    }
-
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .fact {
-      background: #0a1a2e;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .fact span {
-      display: block;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .fact b {
-      font-size: 1.2rem;
-    }
-
-    .addr {
-      overflow-wrap: anywhere;
-      font-family: ui-monospace, monospace;
-      color: #e3f2ff;
-    }
-
-    .btn {
-      display: inline-block;
-      margin: 8px 10px 0 0;
-      padding: 10px 15px;
-      border: 1px solid #47759d;
-      border-radius: 10px;
-      color: var(--blue);
-      text-decoration: none;
-    }
-
-    .chart {
-      display: block;
-      width: 100%;
-      height: 500px;
-      border: 0;
-      border-radius: 12px;
-      background: #0a1a2e;
-    }
-
-    .note {
-      font-size: .92rem;
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 35px;
-      color: #91a7bf;
-      font-size: .88rem;
-    }
-
-    @media (max-width: 600px) {
-      .chart {
-        height: 400px;
-      }
-    }
+    :root{color-scheme:dark;--bg:#071426;--panel:#10243d;--line:#294765;--blue:#73d5ff;--muted:#b7c8dc;--green:#94edc2;--amber:#ffd58a;--red:#ffb1b1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#17436b 0,transparent 38%),var(--bg);color:#f5f8ff;font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:var(--blue)}.wrap{max-width:980px;margin:auto;padding:30px 22px 64px}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:54px;height:54px}.brand strong{letter-spacing:.13em}
+    .tag{color:var(--blue);font-size:.8rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+    nav{display:flex;gap:18px;flex-wrap:wrap;margin:25px 0 42px;border-block:1px solid var(--line);padding:10px 0}nav a{font-size:.92rem;text-decoration:none;color:#d9eaff}
+    h1{font-size:clamp(2.8rem,8vw,5.4rem);line-height:1;margin:0 0 12px;letter-spacing:.03em}h2{margin:0 0 14px;color:var(--blue);font-size:1.55rem}
+    p{margin:10px 0}.hero{padding:10px 0 20px}.lead{max-width:760px;color:var(--muted);font-size:1.16rem}
+    .card{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(16,36,61,.9)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.fact{background:#0a1a2e;border:1px solid #203a56;border-radius:12px;padding:15px}.fact span{display:block;color:var(--muted);font-size:.88rem}.fact b{font-size:1.08rem}
+    .addr{overflow-wrap:anywhere;font-family:ui-monospace,monospace;color:#e3f2ff}.btn{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;border:1px solid #47759d;border-radius:10px;color:var(--blue);text-decoration:none}.btn:hover{background:#163250}
+    .chart{display:block;width:100%;height:480px;border:0;border-radius:12px;background:#0a1a2e}.note{font-size:.92rem;color:var(--muted)}
+    .notice{border-left:4px solid var(--amber);padding:12px 16px;background:#2c251a;border-radius:8px;color:#ffe9c2}.security{border-left:4px solid var(--red);padding:12px 16px;background:#301c26;border-radius:8px;color:#ffe0e0}
+    footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:#91a7bf;font-size:.88rem}
+    @media(max-width:600px){.wrap{padding-inline:16px}.card{padding:18px}.chart{height:380px}nav{gap:12px}}
   </style>
 </head>
-
 <body>
   <main class="wrap">
-    <header class="brand">
-      <img src="logo.svg" alt="VEXORA logo">
-      <div>
-        <strong>VEXORA</strong>
-        <div class="tag">VXR TOKEN</div>
-      </div>
-    </header>
-
-    <h1>VEXORA</h1>
-    <div class="tag">ETHEREUM · ERC-20</div>
-
-    <p class="lead">
-      VEXORA (VXR) is an ERC-20 token deployed on the Ethereum blockchain, with a fixed initial supply of 1,000,000,000 tokens and a holder-initiated burn function.
-    </p>
-
-    <section class="card">
-      <h2>Token information</h2>
-
-      <div class="facts">
-        <div class="fact"><span>Network</span><b>Ethereum</b></div>
-        <div class="fact"><span>Token standard</span><b>ERC-20</b></div>
-        <div class="fact"><span>Initial supply</span><b>1,000,000,000 VXR</b></div>
-        <div class="fact"><span>Decimals</span><b>18</b></div>
-      </div>
-
-      <p><b>Contract address</b></p>
-      <p class="addr">0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf</p>
-
-      <a class="btn"
-         href="https://etherscan.io/token/0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf"
-         target="_blank" rel="noopener">View on Etherscan</a>
-
-      <a class="btn"
-         href="https://app.uniswap.org/explore/pools/ethereum/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09"
-         target="_blank" rel="noopener">View VXR/ETH Pool</a>
+    <header class="brand"><img src="logo.svg" alt="VEXORA logo"><div><strong>VEXORA</strong><div class="tag">VXR Token · Ethereum</div></div></header>
+    <nav aria-label="Page navigation"><a href="#about">About</a><a href="#token">Token information</a><a href="#market">Live chart</a><a href="#security">Security &amp; risks</a><a href="#links">Official links</a></nav>
+    <section class="hero"><div class="tag">Ethereum · ERC-20</div><h1>VEXORA</h1><p class="lead">VEXORA (VXR) is an ERC-20 token deployed on Ethereum.</p></section>
+    <section class="card" id="token">
+      <h2>Ethereum token information</h2>
+      <div class="grid"><div class="fact"><span>Network</span><b>Ethereum Mainnet</b></div><div class="fact"><span>Token standard</span><b>ERC-20</b></div><div class="fact"><span>Initial supply</span><b>1,000,000,000 VXR</b></div><div class="fact"><span>Decimals</span><b>18</b></div></div>
+      <p><b>Contract address</b></p><p class="addr">0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf</p>
+      <a class="btn" href="https://etherscan.io/token/0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf" target="_blank" rel="noopener">View on Etherscan</a>
+      <a class="btn" href="https://app.uniswap.org/explore/pools/ethereum/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">View VXR/ETH pool</a>
     </section>
-
-    <section class="card">
-      <h2>VXR / ETH Live Chart</h2>
-      <iframe
-        class="chart"
-        title="VEXORA VXR/ETH live chart on GeckoTerminal"
-        src="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09?embed=1&amp;info=0&amp;swaps=0&amp;light_chart=0&amp;chart_type=price&amp;resolution=1d"
-        allow="clipboard-write"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-      <p class="note">
-        This chart shows activity for the VXR/ETH pool. The pool has very low liquidity, so displayed prices may change sharply.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>VXR Distribution</h2>
-      <p>No VXR airdrop or claim program is currently active.</p>
-      <p class="note">
-        Do not connect your wallet, sign a message, or pay a fee to claim VXR.
-        Any future distribution details will be published here after a security review.
-      </p>
-    </section>
-
-    <section class="card">
+    <section class="card" id="about">
       <h2>About VEXORA</h2>
-      <p>
-        VEXORA is a blockchain token project. This page provides basic technical information about the VXR token and its Ethereum smart contract.
-      </p>
-      <p class="note">
-        VXR is a crypto asset and may be highly volatile. This page does not promise returns, investment performance, exchange listings, or future value.
-      </p>
+      <p>The deployed VXR contract supports ERC-20 token transfers and lets holders burn tokens from their own balance. Its initial supply is 1,000,000,000 VXR with 18 decimals.</p>
+      <p>The Ethereum token contract does not itself implement staking, rewards, governance, or token redemption. No separate VEXORA blockchain is currently deployed.</p>
+      <p>No VXR airdrop or claim program is currently active. Do not connect your wallet, sign a message, or pay a fee to claim VXR.</p>
     </section>
-
-    <footer>© 2026 VEXORA · Informational project page</footer>
+    <section class="card" id="market">
+      <h2>VXR / ETH live chart</h2>
+      <iframe class="chart" title="VEXORA VXR/ETH live chart on GeckoTerminal" src="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09?embed=1&amp;info=0&amp;swaps=0&amp;light_chart=0&amp;chart_type=price&amp;resolution=1d" allow="clipboard-write" allowfullscreen loading="lazy"></iframe>
+      <p class="notice">The VXR/ETH pool has very low liquidity. Prices may move sharply, and the displayed price may not be available for a trade.</p>
+      <a class="btn" href="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">Open pool analytics</a>
+    </section>
+    <section class="card" id="security">
+      <h2>Security and risk information</h2>
+      <p class="security"><strong>Wallet warning:</strong> Blockaid has informed the project that its malicious classification for this Ethereum token remains in place following review. A review was requested, but the warning has not been removed. Wallet alerts may still appear.</p>
+      <p>Token holdings are highly concentrated and pool liquidity is low. These conditions can increase the risk of sharp price changes and losses. Check the on-chain holder and liquidity information before making decisions.</p>
+      <p class="note">VXR is a crypto asset and may be highly volatile. This page does not promise returns, investment performance, exchange listings, or future value.</p>
+    </section>
+    <section class="card" id="links">
+      <h2>Official project links</h2>
+      <a class="btn" href="https://etherscan.io/token/0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf" target="_blank" rel="noopener">Ethereum token page</a>
+      <a class="btn" href="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">GeckoTerminal pool</a>
+      <a class="btn" href="https://t.me/VEXORACRYPTOPROJECT" target="_blank" rel="noopener">Telegram channel</a>
+    </section>
+    <footer>© 2026 VEXORA · Ethereum ERC-20 information · Informational page, not an offer or investment advice.</footer>
   </main>
 </body>
 </html>
