@@ -4,7 +4,9 @@ Official VEXORA VXR project website.
 
 Website: https://dearone121-create.github.io/vexora-site/
 
-Telegram: https://t.me/VEXORACRYPTOPROJECT
+Telegram Channel: https://t.me/VEXORACRYPTOPROJECT
+
+Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
 
 ## Official Contracts
 
