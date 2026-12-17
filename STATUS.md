@@ -25,13 +25,14 @@ Website: https://dearone121-create.github.io/vexora-site/
 Telegram Channel: https://t.me/VEXORACRYPTOPROJECT
 Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
 
+- Tokenomics distribution done on Ethereum and BNB Chain, wallets published on website
+
 ## Not Done Yet
 - X account
 - Allowlist wallets collection, then set new merkle root on both chains
 - Enable claim button on website
 - Hook pool: not created yet, on purpose. Existing ETH pool is live.
 - BNB liquidity pool: not created yet
-- Tokenomics distribution to separate wallets: not done yet
 
 ## Important
 - Never share private key or seed phrase with anyone
