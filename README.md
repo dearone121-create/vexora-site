@@ -17,7 +17,7 @@ Ethereum Claim:
 0x88432F5d53E725B452919fdEF2996b4E515f7C31
 
 VEXORA Hook (Uniswap V4):
-0xfB662041C100C6202693A03e2D47055aEc1E40CC
+0xFBC62b377972D7e2D632c697D5516a4bE08100cC
 
 BNB Smart Chain VXR:
 0x899c3d3470Cd0398a46A21E4c899786544465369
@@ -43,4 +43,4 @@ Treasury: 0x09146b162247CAe9DD7C137F9bE7eB291c78C4ED
 
 Allocation implemented on-chain on 17 Dec 2026. Community includes 100,000,000 VXR in each claim contract.
 
-Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aea2aad23f06347198c54d8fdd41f808de86a54
+Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c54d8fdD41F808DE86a54
