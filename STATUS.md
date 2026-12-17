@@ -74,3 +74,5 @@ Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c5
 X: https://x.com/vexorachain
 - X account created: https://x.com/vexorachain
 - CoinMarketCap listing application submitted 17 Dec 2026, ticket 1486484
+- CoinGecko request ID CL1712260029, status Pending
+- GeckoTerminal token info update is paid ($200 Fast Pass), not submitted
