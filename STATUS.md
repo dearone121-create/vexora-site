@@ -56,8 +56,10 @@ Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c5
 
 ## Still Centralized / To Do
 - Claim root owner is still one wallet until root is locked
-- Liquidity position NFT 548548 is still in owner wallet
 - All allocation wallets come from one seed phrase
 - X account not created yet
 - Audit not done yet
 - Holders and trading volume are still low
+
+- Liquidity NFT 548548 moved to multisig on 17 Dec 2026
+- Transfer tx: [STRIPPED 66 bytes]
