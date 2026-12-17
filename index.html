@@ -1,73 +1,157 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VEXORA (VXR) — Ethereum and BNB Chain</title>
-  <meta name="description" content="Official information about VEXORA (VXR) on Ethereum and its Axelar-connected representation on BNB Chain.">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <meta name="theme-color" content="#071426">
-  <style>
-    :root{color-scheme:dark;--bg:#071426;--panel:#10243d;--line:#294765;--blue:#73d5ff;--muted:#b7c8dc;--green:#94edc2;--amber:#ffd58a;--red:#ffb1b1}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#17436b 0,transparent 38%),var(--bg);color:#f5f8ff;font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-    a{color:var(--blue)}.wrap{max-width:980px;margin:auto;padding:30px 22px 64px}
-    .brand{display:flex;align-items:center;gap:14px}.brand img{width:54px;height:54px}.brand strong{letter-spacing:.13em}
-    .tag{color:var(--blue);font-size:.8rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
-    nav{display:flex;gap:18px;flex-wrap:wrap;margin:25px 0 42px;border-block:1px solid var(--line);padding:10px 0}nav a{font-size:.92rem;text-decoration:none;color:#d9eaff}
-    h1{font-size:clamp(2.8rem,8vw,5.4rem);line-height:1;margin:0 0 12px;letter-spacing:.03em}h2{margin:0 0 14px;color:var(--blue);font-size:1.55rem}
-    p{margin:10px 0}.hero{padding:10px 0 20px}.lead{max-width:760px;color:var(--muted);font-size:1.16rem}
-    .card{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(16,36,61,.9)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.fact{background:#0a1a2e;border:1px solid #203a56;border-radius:12px;padding:15px}.fact span{display:block;color:var(--muted);font-size:.88rem}.fact b{font-size:1.08rem}
-    .addr{overflow-wrap:anywhere;font-family:ui-monospace,monospace;color:#e3f2ff}.btn{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;border:1px solid #47759d;border-radius:10px;color:var(--blue);text-decoration:none}.btn:hover{background:#163250}
-    .chart{display:block;width:100%;height:480px;border:0;border-radius:12px;background:#0a1a2e}.note{font-size:.92rem;color:var(--muted)}
-    .notice{border-left:4px solid var(--amber);padding:12px 16px;background:#2c251a;border-radius:8px;color:#ffe9c2}.security{border-left:4px solid var(--red);padding:12px 16px;background:#301c26;border-radius:8px;color:#ffe0e0}
-    footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:#91a7bf;font-size:.88rem}
-    @media(max-width:600px){.wrap{padding-inline:16px}.card{padding:18px}.chart{height:380px}nav{gap:12px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEXORA (VXR) | Official Website</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 8%;border-bottom:1px solid #26334b}
+.logo{font-size:26px;font-weight:bold;letter-spacing:5px;color:#67e7db}
+main{max-width:1050px;margin:auto;padding:75px 7%}
+.tag{color:#67e7db;letter-spacing:3px;font-size:13px}
+h1{font-size:65px;margin:15px 0}
+h1 span{color:#67e7db}
+p{color:#b4c0d3;line-height:1.8}
+.button{display:inline-block;margin:15px 10px 15px 0;padding:14px 20px;background:#67e7db;color:#08101d;text-decoration:none;border-radius:8px;font-weight:bold}
+.card{background:#121d31;border:1px solid #2a3b56;padding:25px;border-radius:14px;margin-top:25px}
+h2{color:#67e7db}
+.address{overflow-wrap:anywhere;font-family:monospace;color:#dce9ff}
+footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="brand"><img src="logo.svg" alt="VEXORA logo"><div><strong>VEXORA</strong><div class="tag">VXR Token · Ethereum + BNB Chain</div></div></header>
-    <nav aria-label="Page navigation"><a href="#about">About</a><a href="#token">Token information</a><a href="#bridge">Cross-chain</a><a href="#market">Live chart</a><a href="#security">Security &amp; risks</a><a href="#faq">FAQ</a><a href="#links">Official links</a></nav>
-    <section class="hero"><div class="tag">Ethereum · BNB Chain · Axelar ITS</div><h1>VEXORA</h1><p class="lead">VEXORA (VXR) originated on Ethereum. An Axelar Interchain Token Service (ITS) representation has now been deployed on BNB Chain. The two chains use different contract addresses and are connected through Axelar.</p></section>
-    <section class="card" id="token">
-      <h2>Token information</h2>
-      <h3>Ethereum · Original VXR</h3>
-      <div class="grid"><div class="fact"><span>Network</span><b>Ethereum Mainnet</b></div><div class="fact"><span>Token standard</span><b>ERC-20</b></div><div class="fact"><span>Initial supply</span><b>1,000,000,000 VXR</b></div><div class="fact"><span>Decimals</span><b>18</b></div></div>
-      <p><b>Ethereum contract</b></p><p class="addr">0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf</p>
-      <a class="btn" href="https://etherscan.io/token/0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf" target="_blank" rel="noopener">Ethereum token on Etherscan</a>
-      <a class="btn" href="https://app.uniswap.org/explore/pools/ethereum/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">VXR/ETH pool</a>
-      <h3>BNB Chain · Axelar representation</h3>
-      <div class="grid"><div class="fact"><span>Network</span><b>BNB Smart Chain Mainnet</b></div><div class="fact"><span>Token standard</span><b>BEP-20 compatible</b></div><div class="fact"><span>On-chain supply at last check</span><b>0 VXR</b></div><div class="fact"><span>Decimals</span><b>18</b></div></div>
-      <p><b>BNB representation contract</b></p><p class="addr">0x21b9c344ed1f54db004a27850e6140bc5d1cfebc</p>
-      <a class="btn" href="https://bscscan.com/token/0x21b9c344ed1f54db004a27850e6140bc5d1cfebc" target="_blank" rel="noopener">BNB token on BscScan</a>
-      <p class="note">Checked 16 December 2026. The Ethereum and BNB contracts have different addresses. The BNB representation currently has zero supply, and no BNB liquidity pool is listed here.</p>
-    </section>
-    <section class="card" id="bridge">
-      <h2>Cross-chain connection</h2>
-      <p>Ethereum is the home chain for VXR. Axelar ITS registered the Ethereum token and completed deployment of its representation on BNB Chain. This is one cross-chain token identity, not one identical contract address on both networks.</p>
-      <div class="grid"><div class="fact"><span>Axelar token ID</span><b class="addr">0x2195344fdb8ed5b67f4c757e3cd33a44e9ef990acb2c6926592f3e30874f8255</b></div><div class="fact"><span>Ethereum token manager</span><b class="addr">0x06F9E3B410689bc31f438E6BDFdCFBB611d062AC</b></div><div class="fact"><span>BNB deployment status</span><b>Executed</b></div></div>
-      <p><b>Ethereum registration transaction</b></p><p class="addr">0x52d0776a77871b850fa88c786ea14019a0b3279af8b2f2e806f2c3a2397d8719</p><a class="btn" href="https://etherscan.io/tx/0x52d0776a77871b850fa88c786ea14019a0b3279af8b2f2e806f2c3a2397d8719" target="_blank" rel="noopener">Registration on Etherscan</a>
-      <p><b>Ethereum deployment request transaction</b></p><p class="addr">0x7f4ddf10a92f5d646bd7a83ba785cde4e4debbefc13cddd401909693f9391dd6</p><a class="btn" href="https://etherscan.io/tx/0x7f4ddf10a92f5d646bd7a83ba785cde4e4debbefc13cddd401909693f9391dd6" target="_blank" rel="noopener">Deployment request on Etherscan</a>
-      <p><b>Axelar message status and BNB execution</b></p><p class="addr">0x85a84d9beb5c402dce1107134cb11e62fc44d59cca175b8e58979ada9c6dc101</p><a class="btn" href="https://axelarscan.io/gmp/0x7f4ddf10a92f5d646bd7a83ba785cde4e4debbefc13cddd401909693f9391dd6" target="_blank" rel="noopener">Axelar message</a><a class="btn" href="https://bscscan.com/tx/0x85a84d9beb5c402dce1107134cb11e62fc44d59cca175b8e58979ada9c6dc101" target="_blank" rel="noopener">BNB execution on BscScan</a>
-      <p class="notice">The BNB representation has zero supply at the latest check. No VXR has been bridged to BNB and no BNB liquidity pool has been added. Deployment alone does not create liquidity or guarantee a market price.</p>
-    </section>
-    <section class="card" id="about"><h2>About VEXORA</h2><p>The Ethereum VXR contract supports ERC-20 token transfers and lets holders burn tokens from their own balance. Its initial supply is 1,000,000,000 VXR with 18 decimals. The BNB Chain representation is connected through Axelar ITS and has a separate contract address.</p><p>The token contracts do not themselves implement staking, rewards, governance, or token redemption. No separate VEXORA blockchain is currently deployed.</p><p>No VXR airdrop or claim program is currently active. Do not connect your wallet, sign a message, or pay a fee to claim VXR.</p></section>
-    <section class="card" id="market"><h2>VXR / ETH live chart</h2><iframe class="chart" title="VEXORA VXR/ETH live chart on GeckoTerminal" src="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09?embed=1&amp;info=0&amp;swaps=0&amp;light_chart=0&amp;chart_type=price&amp;resolution=1d" allow="clipboard-write" allowfullscreen loading="lazy"></iframe><p class="notice">The VXR/ETH pool has very low liquidity. Prices may move sharply, and the displayed price may not be available for a trade.</p><a class="btn" href="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">Open pool analytics</a></section>
-    <section class="card" id="security"><h2>Security and risk information</h2><p class="security"><strong>Wallet warning:</strong> Blockaid has informed the project that its malicious classification for the Ethereum VXR contract remains in place following review. A review was requested, but the warning has not been removed. This cross-chain deployment does not remove that warning; wallet alerts may still appear.</p><p>Token holdings are highly concentrated and pool liquidity is low. These conditions can increase the risk of sharp price changes and losses. Check the on-chain holder and liquidity information before making decisions.</p><p class="note">VXR is a crypto asset and may be highly volatile. This page does not promise returns, investment performance, exchange listings, or future value.</p></section>
-    <section class="card" id="faq"><h2>Frequently asked questions</h2>
-      <p><strong>Which VXR contracts are shown here?</strong><br>Ethereum: <span class="addr">0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf</span>. BNB Chain Axelar representation: <span class="addr">0x21b9c344ed1f54db004a27850e6140bc5d1cfebc</span>. Always select the correct network and compare the full address.</p>
-      <p><strong>Are the Ethereum and BNB contract addresses the same?</strong><br>No. Ethereum VXR is the home token. Axelar ITS deployed a separate BNB representation linked by the same token ID.</p>
-      <p><strong>Why is BNB VXR supply zero?</strong><br>No tokens have been bridged to BNB at the latest check. Deployment created the representation contract but did not move VXR or add liquidity.</p>
-      <p><strong>Is there a VXR/BNB trading pool?</strong><br>No BNB pool or BNB liquidity is currently listed on this page.</p>
-      <p><strong>What does the token contract do?</strong><br>It supports ERC-20 transfers and lets holders burn tokens from their own balance. The contract does not provide staking, rewards, governance, or redemption.</p>
-      <p><strong>Is a VXR claim or airdrop open?</strong><br>No. There is no active VXR airdrop or claim program. Do not connect a wallet, sign a message, or pay a fee to claim tokens.</p>
-      <p><strong>Can the chart price be treated as a guaranteed trading price?</strong><br>No. The pool has very low liquidity, so a displayed price may move sharply and may not be available for a trade.</p>
-      <p><strong>Why might my wallet show a warning?</strong><br>Blockaid has kept its malicious classification after review. This page does not remove that warning; use caution and avoid signing transactions involving VXR.</p>
-    </section>
-    <section class="card" id="links"><h2>Official project links</h2><a class="btn" href="https://etherscan.io/token/0xb2e6cb6ce02a9201dd7d6eb3497db7333de8eecf" target="_blank" rel="noopener">Ethereum token page</a><a class="btn" href="https://bscscan.com/token/0x21b9c344ed1f54db004a27850e6140bc5d1cfebc" target="_blank" rel="noopener">BNB token page</a><a class="btn" href="https://www.geckoterminal.com/eth/pools/0xfb3e058e41bfd4cc77d5387a7148457a1814473b3a5828a8ba7e73ee37502e09" target="_blank" rel="noopener">GeckoTerminal pool</a><a class="btn" href="https://axelarscan.io/gmp/0x7f4ddf10a92f5d646bd7a83ba785cde4e4debbefc13cddd401909693f9391dd6" target="_blank" rel="noopener">Axelar message</a><a class="btn" href="https://t.me/VEXORACRYPTOPROJECT" target="_blank" rel="noopener">Telegram channel</a></section>
-    <footer>© 2026 VEXORA · Ethereum and BNB Chain token information · Informational page, not an offer or investment advice.</footer>
-  </main>
+<header>
+  <div style="display:flex;align-items:center;gap:15px">
+    <img src="logo.svg" alt="VEXORA Logo" style="width:55px;height:55px;object-fit:contain">
+    <div class="logo">VEXORA</div>
+  </div>
+</header>
+<main>
+<div class="tag">ETHEREUM • ERC-20 • VXR</div>
+<h1>Welcome to <span>VEXORA</span></h1>
+<p>VEXORA is an early-stage Ethereum token project. Explore the VXR contract, token information and Uniswap liquidity position.</p>
+
+<a class="button" href="https://etherscan.io/token/0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf">View Token on Etherscan</a>
+<a class="button" href="https://app.uniswap.org/swap?outputCurrency=0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf&chain=mainnet">Buy VXR on Uniswap</a>
+<a class="button" href="https://app.uniswap.org/positions">Uniswap Positions</a>
+
+
+<div class="card">
+<h2>Community Claim</h2>
+<p>The first allowlist round is <b>coming soon</b>. Eligible wallets will be able to claim <b>100 VXR</b> once on Ethereum Mainnet.</p>
+<p>Claim is not open yet. Do not send ETH or VXR to anyone promising a claim.</p>
+<p>Claim Contract:</p>
+<div class="address">0x9047fd7BD42Ab5Ca224Fa050d90886bB1773F69E</div>
+<button class="button" id="claimBtn" style="border:0;cursor:not-allowed;opacity:.65" disabled>Claim Opening Soon</button>
+<p id="claimStatus"></p>
+</div>
+
+<div class="card">
+<h2>Token Information</h2>
+<p>Token Name: <b>VEXORA</b></p>
+<p>Symbol: <b>VXR</b></p>
+<p>Network: <b>Ethereum Mainnet</b></p>
+<p>Standard: <b>ERC-20</b></p>
+<p>Total Supply: <b>1,000,000,000 VXR</b></p>
+<p>Decimals: <b>18</b></p>
+<p>Contract Address:</p>
+<div class="address">0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf</div>
+</div>
+
+<div class="card">
+<h2>Liquidity</h2>
+<p>VXR / ETH — Uniswap V4</p>
+<p>Position NFT: #548548</p>
+<a href="https://app.uniswap.org/positions">View Uniswap Position</a>
+</div>
+
+
+<div class="card">
+<h2>VEXORA Tokenomics Distribution</h2>
+<p>Total Supply: <b>1,000,000,000 VXR</b></p>
+<p><b>Proposed Allocation — Not Yet Implemented</b></p>
+
+<div style="display:flex;width:100%;height:24px;border-radius:8px;overflow:hidden;margin:25px 0;">
+<div style="width:35%;background:#67e7db"></div>
+<div style="width:20%;background:#4285f4"></div>
+<div style="width:12%;background:#a78bfa"></div>
+<div style="width:12%;background:#f59e0b"></div>
+<div style="width:8%;background:#ec4899"></div>
+<div style="width:8%;background:#22c55e"></div>
+<div style="width:5%;background:#94a3b8"></div>
+</div>
+
+<p>🟢 Community: <b>35% — 350,000,000 VXR</b></p>
+<p>🔵 Liquidity: <b>20% — 200,000,000 VXR</b></p>
+<p>🟣 Development: <b>12% — 120,000,000 VXR</b></p>
+<p>🟠 Team: <b>12% — 120,000,000 VXR</b></p>
+<p>🌸 Marketing: <b>8% — 80,000,000 VXR</b></p>
+<p>🟢 Ecosystem &amp; Rewards: <b>8% — 80,000,000 VXR</b></p>
+<p>⚪ Reserve: <b>5% — 50,000,000 VXR</b></p>
+
+<p><b>Important:</b> This is a proposed allocation only. It does not represent actual wallet balances or completed transfers.</p>
+</div>
+
+
+<div class="card">
+<h2>VEXORA Whitepaper</h2>
+<p>Read the VEXORA project overview, technology, tokenomics and roadmap.</p>
+<a class="button" href="whitepaper.html">Read Whitepaper</a>
+</div>
+
+<div class="card">
+<h2>Our Roadmap</h2>
+<p>Phase 1: Token deployment and contract verification — completed.</p>
+<p>Phase 2: Website and public information — in progress.</p>
+<p>Phase 3: Community development — planned.</p>
+<p>Phase 4: Further development and independent security review — planned.</p>
+</div>
+
+<div class="card">
+<h2>Important Notice</h2>
+<p>VEXORA is an early-stage crypto project. This website is for information only and is not investment advice. The contract source is verified on Etherscan, but an independent security audit has not been completed. No price, profit or exchange listing is guaranteed. Always verify contract details before making transactions.</p>
+</div>
+</main>
+<footer>© 2026 VEXORA (VXR) • Official Project Information</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const CLAIM_ADDRESS = "0x9047fd7BD42Ab5Ca224Fa050d90886bB1773F69E";
+const CLAIM_ABI = [
+  "function claim(bytes32[] proof) external",
+  "function hasClaimed(address) view returns (bool)"
+];
+const btn = document.getElementById("claimBtn");
+const statusEl = document.getElementById("claimStatus");
+
+btn.addEventListener("click", async () => {
+  try {
+    if (!window.ethereum) throw new Error("Wallet not found. Install MetaMask first.");
+    statusEl.textContent = "Connecting wallet...";
+    await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const wallet = (await signer.getAddress()).toLowerCase();
+
+    const data = await fetch("merkle.json").then(r => r.json());
+    const proof = data.proofs[wallet];
+    if (!proof) throw new Error("This wallet is not on the allowlist.");
+
+    const contract = new ethers.Contract(CLAIM_ADDRESS, CLAIM_ABI, signer);
+    if (await contract.hasClaimed(wallet)) throw new Error("This wallet has already claimed.");
+
+    statusEl.textContent = "Confirm the claim in your wallet...";
+    const tx = await contract.claim(proof);
+    statusEl.textContent = "Transaction sent: " + tx.hash;
+    await tx.wait();
+    statusEl.textContent = "Success. 100 VXR claimed.";
+  } catch (e) {
+    statusEl.textContent = e.shortMessage || e.message;
+  }
+});
+</script>
 </body>
 </html>
