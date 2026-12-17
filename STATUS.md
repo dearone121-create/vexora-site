@@ -63,3 +63,7 @@ Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c5
 
 - Liquidity NFT 548548 moved to multisig on 17 Dec 2026
 - Transfer tx: [STRIPPED 66 bytes]
+
+- BNB PancakeSwap V2 pair: 0x904Ef5dC49c3FA9608eF55Fc4a07329e4967B031
+- BNB LP tokens held by multisig
+- BNB pool opened 17 Dec 2026 with 0.005 BNB and 21,600 VXR
