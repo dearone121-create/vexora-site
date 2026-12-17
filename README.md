@@ -42,3 +42,5 @@ Reserve: 0x09E3B3eA40115884D55eFFcd0ff2f1B0E5E3A124
 Treasury: 0x09146b162247CAe9DD7C137F9bE7eB291c78C4ED
 
 Allocation implemented on-chain on 17 Dec 2026. Community includes 100,000,000 VXR in each claim contract.
+
+Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aea2aad23f06347198c54d8fdd41f808de86a54

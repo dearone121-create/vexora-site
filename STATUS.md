@@ -37,3 +37,5 @@ Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
 ## Important
 - Never share private key or seed phrase with anyone
 - Old empty BNB token 0x21b9c344ed1f54db004a27850e6140bc5d1cfebc is NOT official
+
+Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aea2aad23f06347198c54d8fdd41f808de86a54
