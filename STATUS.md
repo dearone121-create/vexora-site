@@ -39,3 +39,25 @@ Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
 - Old empty BNB token 0x21b9c344ed1f54db004a27850e6140bc5d1cfebc is NOT official
 
 Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c54d8fdD41F808DE86a54
+
+## Decentralization Done - 17 Dec 2026
+- Tokenomics distribution done on Ethereum and BNB Chain
+- Owner wallet left with 0.228 VXR on Ethereum and 100 VXR on BNB Chain
+- Allocation wallets published on website
+- Team vesting: 100,000,000 VXR locked on each chain, linear over 12 months, no owner, no withdraw
+- Ethereum vesting: 0x76328a15cbBdA91e7965bA8e294Ba210d90c09B0
+- BNB vesting: 0x33e8e0e85dc4aA7361D898bA3F19B64609471E55
+- Claim V2 on both chains: 0x88432F5d53E725B452919fdEF2996b4E515f7C31
+- Claim V2 has no withdraw and no pause. Root can be locked forever.
+- Old claim contracts are empty and not official anymore
+- Multisig Safe 2 of 3 on both chains: 0x0aEa2AaD23F06347198c54d8fdD41F808DE86a54
+- New hook with multisig treasury: 0xFBC62b377972D7e2D632c697D5516a4bE08100cC
+- Old hook is not official anymore
+
+## Still Centralized / To Do
+- Claim root owner is still one wallet until root is locked
+- Liquidity position NFT 548548 is still in owner wallet
+- All allocation wallets come from one seed phrase
+- X account not created yet
+- Audit not done yet
+- Holders and trading volume are still low
