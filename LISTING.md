@@ -28,3 +28,5 @@ Multisig Treasury (Safe 2 of 3, both chains):
 
 Description:
 VEXORA (VXR) is a community token deployed on Ethereum and BNB Chain with a fixed supply of 1,000,000,000 VXR on each chain. The project publishes its allocation wallets, team vesting contract, community claim contract and multisig treasury on its website. Team tokens are locked in a vesting contract with linear release over 12 months and no owner or withdraw function. Liquidity positions on both chains are held by a Safe multisig requiring two of three signatures. VXR trades on Uniswap V4 on Ethereum and PancakeSwap V2 on BNB Chain.
+
+X: https://x.com/vexorachain

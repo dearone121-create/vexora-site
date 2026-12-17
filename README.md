@@ -44,3 +44,5 @@ Treasury: 0x09146b162247CAe9DD7C137F9bE7eB291c78C4ED
 Allocation implemented on-chain on 17 Dec 2026. Community includes 100,000,000 VXR in each claim contract.
 
 Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c54d8fdD41F808DE86a54
+
+X: https://x.com/vexorachain
