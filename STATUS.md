@@ -72,3 +72,5 @@ Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c5
 - Logo and banner PNG added to repo
 
 X: https://x.com/vexorachain
+- X account created: https://x.com/vexorachain
+- CoinMarketCap listing application submitted 17 Dec 2026, ticket 1486484
