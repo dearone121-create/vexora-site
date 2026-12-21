@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VEXORA Tap</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(600px 400px at 50% -10%,#3b2a8f,transparent),#070914;color:#fff;min-height:100vh;padding:18px 16px 30px;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:3px;font-size:20px}.logo span{color:#a78bfa}
+.pill{background:#161b36;border:1px solid #2b3263;padding:7px 12px;border-radius:99px;font-size:13px}
+#menuBtn{background:#161b36;border:1px solid #2b3263;color:#fff;width:44px;height:44px;border-radius:14px;font-size:22px;cursor:pointer}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#overlay.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:320px;background:linear-gradient(180deg,#141a3d,#0a0e26);border-right:1px solid #2b3263;z-index:21;transform:translateX(-105%);transition:.28s;padding:20px;overflow-y:auto}
+#drawer.open{transform:none}
+#drawer h3{color:#9aa3c7;font-size:12px;letter-spacing:2px;margin:20px 0 8px}
+.mitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#111633;border:1px solid #262d5c;color:#fff;padding:14px;border-radius:16px;margin-top:8px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.mitem small{display:block;color:#9aa3c7;font-weight:400;font-size:12px;margin-top:2px}
+.mitem.on{border-color:#7b5cff;background:#1e2560}
+#closeBtn{float:right;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.card{background:linear-gradient(160deg,#171c3d,#0e1230);border:1px solid #2b3263;border-radius:20px;padding:16px;margin-top:14px}
+.rankrow{display:flex;justify-content:space-between;align-items:center}
+.rank{font-size:20px;font-weight:800}.next{color:#9aa3c7;font-size:13px}
+.progress{height:10px;background:#0a0e24;border-radius:99px;margin-top:10px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#7b5cff,#22d3ee);width:0%}
+.points{text-align:center;font-size:48px;font-weight:900;margin-top:18px}
+.sub{text-align:center;color:#9aa3c7}
+.coinwrap{display:flex;justify-content:center;margin:22px 0 8px}
+#coin{width:240px;height:240px;border-radius:50%;border:6px solid #8b7bff;cursor:pointer;color:#fff;font-size:58px;font-weight:900;letter-spacing:2px;background:radial-gradient(circle at 32% 28%,#c4b5fd,#6d28d9 45%,#2e1065 78%);box-shadow:0 0 0 14px rgba(124,92,255,.12),0 24px 60px rgba(109,40,217,.55),inset 0 -18px 34px rgba(0,0,0,.45);transition:transform .06s;touch-action:manipulation;user-select:none}
+#coin:active{transform:scale(.93) rotate(-1deg)}
+.energy{text-align:center;font-size:17px;margin-top:14px}
+.bar{height:12px;background:#161b36;border-radius:99px;margin:8px auto 0;max-width:320px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#f59e0b,#facc15)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#111633;border:1px solid #262d5c;border-radius:16px;padding:12px;text-align:center}
+.stat b{font-size:18px}.stat div{color:#9aa3c7;font-size:12px;margin-top:3px}
+.page{display:none}.page.active{display:block}
+h2{margin:18px 0 10px;font-size:20px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#111633;border:1px solid #262d5c;border-radius:16px;padding:14px;margin-top:10px}
+.item small{color:#9aa3c7;display:block;margin-top:3px}
+button.act{background:linear-gradient(90deg,#7b5cff,#4f46e5);color:#fff;border:none;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+button.act:disabled{opacity:.4}
+.me{border-color:#7b5cff;background:#1b1f4d}
+.float{position:fixed;font-weight:900;font-size:26px;color:#ddd6fe;pointer-events:none;animation:up .85s forwards;z-index:9;text-shadow:0 2px 12px #7b5cff}
+@keyframes up{to{transform:translateY(-110px) scale(1.25);opacity:0}}
+.note{color:#9aa3c7;font-size:12px;text-align:center;margin-top:16px;line-height:1.7}
+</style></head><body>
+<div class="top"><button id="menuBtn">☰</button><div class="logo">VEX<span>ORA</span></div><div class="pill" id="streak">🔥 Day 1</div></div>
+<div id="overlay"></div>
+<aside id="drawer"><button id="closeBtn">✕</button><div class="logo">VEX<span>ORA</span></div>
+<div class="next" style="margin-top:6px">Tap, earn points, convert to VXR</div>
+<h3>GAME</h3>
+<button class="mitem on" data-p="tap">👆<span>Tap<small>Earn points</small></span></button>
+<button class="mitem" data-p="rank">🏆<span>Rank<small>Leaderboard</small></span></button>
+<button class="mitem" data-p="tasks">🎯<span>Tasks<small>Earn extra points</small></span></button>
+<button class="mitem" data-p="boost">🚀<span>Boost<small>Upgrade and daily reward</small></span></button>
+<button class="mitem" data-p="invite">👥<span>Invite<small>Earn with friends</small></span></button>
+<h3>VEXORA</h3>
+<a class="mitem" href="https://dearone121-create.github.io/vexora-site/join.html" target="_blank">🎁<span>Free 1,000 VXR<small>Join the allowlist</small></span></a>
+<a class="mitem" href="https://dearone121-create.github.io/vexora-site/" target="_blank">🌐<span>Website<small>Full project details</small></span></a>
+<a class="mitem" href="https://www.mintme.com/token/VXR" target="_blank">📈<span>MintMe<small>Trade VXR</small></span></a>
+<a class="mitem" href="https://t.me/VEXORACRYPTOPROJECT" target="_blank">📢<span>Telegram Channel<small>News and updates</small></span></a>
+<a class="mitem" href="https://t.me/VEXORACRYPTOPROJECTGROUP" target="_blank">💬<span>Telegram Group<small>Talk with community</small></span></a>
+<a class="mitem" href="https://x.com/vexorachain" target="_blank">𝕏<span>X<small>Follow VEXORA</small></span></a>
+</aside>
+
+<section class="page active" id="page-tap">
+ <div class="card"><div class="rankrow"><div class="rank" id="rank">🥉 Bronze</div><div class="next" id="nextRank"></div></div>
+ <div class="progress"><div id="rankBar"></div></div></div>
+ <div class="points" id="points">0</div><div class="sub">VXR points</div>
+ <div class="coinwrap"><button id="coin">VXR</button></div>
+ <div class="energy">⚡ <span id="energy">1000</span> / <span id="maxEnergy">1000</span></div>
+ <div class="bar"><div id="energyBar"></div></div>
+ <div class="sub" id="energyTimer" style="margin-top:8px;font-size:13px"></div>
+ <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+ <button class="act" id="freeRefill">Free refill</button>
+ <button class="act" id="paidRefill">Full refill · 500 pts</button></div>
+ <div class="grid">
+  <div class="stat"><b id="perTap">+1</b><div>Per tap</div></div>
+  <div class="stat"><b id="perHour">0</b><div>Auto / hour</div></div>
+  <div class="stat"><b id="totalTaps">0</b><div>Total taps</div></div>
+ </div>
+ <div class="note">Test version. Points are saved on this device only.<br>In the full game they will be saved on a server and converted to VXR.</div>
+</section>
+
+<section class="page" id="page-rank"><h2>🏆 Leaderboard</h2><div id="board"></div>
+<div class="note">Demo ranks for now. Real players will appear here after the server is connected.</div></section>
+
+<section class="page" id="page-tasks"><h2>🎯 Tasks</h2><div id="tasks"></div></section>
+
+<section class="page" id="page-invite"><h2>👥 Invite friends</h2>
+<div class="card" style="text-align:center"><div style="font-size:34px">🎁</div>
+<b style="font-size:19px">You get 5,000 points</b><div class="next" style="margin-top:5px">Your friend gets 5,000 points too, plus a full energy refill for both of you.</div>
+<div class="item" style="margin-top:14px"><div style="word-break:break-all;text-align:left"><b>Your invite link</b><small id="inviteLink"></small></div></div>
+<div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+<button class="act" id="shareInvite">Share invite</button><button class="act" id="copyInvite">Copy link</button></div></div>
+<div class="grid"><div class="stat"><b id="friendCount">0</b><div>Friends joined</div></div>
+<div class="stat"><b id="friendEarned">0</b><div>Points earned</div></div>
+<div class="stat"><b>10%</b><div>Of friends' taps</div></div></div>
+<h2>🏅 Invite milestones</h2><div id="milestones"></div>
+<div class="note">Invite counting needs the server and Telegram bot. This page is ready for it; friends will be counted automatically once connected.</div></section>
+
+<section class="page" id="page-boost"><h2>🚀 Boosts</h2><div id="boosts"></div>
+<h2>⚡ Energy shop</h2>
+<div class="item"><div><b>Full refill</b><small>Fill energy now</small></div><button class="act" onclick="buyEnergy('full')">500 pts</button></div>
+<div class="item"><div><b>Energy x5 pack</b><small>5 full refills, saved for later</small></div><button class="act" onclick="buyEnergy('pack')">2,000 pts</button></div>
+<div class="item"><div><b>Unlimited 1 hour</b><small>Tap without energy limit</small></div><button class="act" onclick="buyEnergy('hour')">5,000 pts</button></div>
+<div class="note">Paid with points for now. Real payment with Telegram Stars can be added with the bot.</div>
+<h2>🎁 Daily reward</h2><div class="item"><div><b>Daily bonus</b><small>+500 points, once a day</small></div>
+<button class="act" id="daily">Claim</button></div></section>
+
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp; if(tg){tg.ready();tg.expand();}
+const ranks=[[0,'🥉 Bronze'],[5000,'🥈 Silver'],[25000,'🥇 Gold'],[100000,'💎 Diamond'],[500000,'👑 Legend']];
+let S=Object.assign({points:0,energy:1000,maxEnergy:1000,perTap:1,auto:0,taps:0,tasks:{},boosts:{},daily:'',streak:1,refills:3,refillDay:'',friends:0,code:'VXR'+Math.random().toString(36).slice(2,8).toUpperCase()},JSON.parse(localStorage.getItem('vxr_game')||'null')||{});
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('vxr_game',JSON.stringify(S));}
+function rankInfo(){let cur=ranks[0],next=null;for(let i=0;i<ranks.length;i++){if(S.points>=ranks[i][0])cur=ranks[i];else{next=ranks[i];break;}}return{cur,next};}
+function show(){const r=rankInfo();$('points').textContent=S.points.toLocaleString();$('energy').textContent=S.energy;$('maxEnergy').textContent=S.maxEnergy;
+$('energyBar').style.width=(S.energy/S.maxEnergy*100)+'%';$('perTap').textContent='+'+S.perTap;$('perHour').textContent=S.auto.toLocaleString();
+$('totalTaps').textContent=S.taps.toLocaleString();$('rank').textContent=r.cur[1];$('streak').textContent='🔥 Day '+S.streak;
+if(r.next){$('nextRank').textContent=(r.next[0]-S.points).toLocaleString()+' to '+r.next[1];
+$('rankBar').style.width=Math.min(100,(S.points-r.cur[0])/(r.next[0]-r.cur[0])*100)+'%';}
+else{$('nextRank').textContent='Top rank';$('rankBar').style.width='100%';}
+save();renderBoard();renderTasks();renderBoosts();}
+$('coin').addEventListener('click',e=>{if(S.energy<S.perTap){alert('Out of energy. Wait for the timer or buy a refill.');return;}
+S.energy-=S.perTap;S.points+=S.perTap;S.taps++;
+const f=document.createElement('div');f.className='float';f.textContent='+'+S.perTap;
+f.style.left=(e.clientX-14)+'px';f.style.top=(e.clientY-20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),850);
+if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');show();});
+let tick=0;
+setInterval(()=>{tick++;let c=false;
+if(tick%5===0&&S.energy<S.maxEnergy){S.energy++;c=true;}
+if(tick%3===0&&S.auto>0){S.points+=Math.round(S.auto/3600*3);c=true;}
+const left=S.maxEnergy-S.energy,secs=left*5;
+$('energyTimer').textContent=left<=0?'Energy full':('⏳ +1 energy every 5 seconds · Full in '+Math.floor(secs/60)+'m '+(secs%60)+'s');
+const today=new Date().toDateString(); if(S.refillDay!==today){S.refillDay=today;S.refills=3;}
+$('freeRefill').textContent='Free refill ('+S.refills+'/3 today)';
+$('freeRefill').disabled=S.refills<=0||left<=0;
+if(c)show();},1000);
+$('freeRefill').onclick=()=>{if(S.refills<=0)return;S.refills--;S.energy=S.maxEnergy;show();alert('Energy full ⚡');};
+$('paidRefill').onclick=()=>buyEnergy('full');
+window.buyEnergy=k=>{const cost={full:500,pack:2000,hour:5000}[k];
+if(S.points<cost){alert('Not enough points. You need '+cost.toLocaleString()+' points.');return;}
+S.points-=cost; if(k==='full')S.energy=S.maxEnergy;
+if(k==='pack'){S.refills+=5;alert('5 refills added. Use them any time.');}
+if(k==='hour'){S.energy=S.maxEnergy;alert('Unlimited hour starts with the server version. Energy filled for now.');}
+show();};
+const drawer=$('drawer'),overlay=$('overlay');
+function menu(open){drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);}
+$('menuBtn').onclick=()=>menu(true);$('closeBtn').onclick=()=>menu(false);overlay.onclick=()=>menu(false);
+document.querySelectorAll('.mitem[data-p]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.mitem[data-p]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+b.dataset.p).classList.add('active');menu(false);});
+const demo=[['CryptoKing',482300],['MoonHunter',391750],['VXRWhale',287400],['TapMaster',196200],['DiamondHands',124900],['EarlyBird',87300],['NightTrader',54200]];
+function renderBoard(){let rows=[...demo.map(d=>({n:d[0],p:d[1]})),{n:'You',p:S.points,me:1}].sort((a,b)=>b.p-a.p);
+$('board').innerHTML=rows.map((r,i)=>`<div class="item ${r.me?'me':''}"><div><b>#${i+1} ${r.n}</b><small>${r.p.toLocaleString()} points</small></div><div>${['🥇','🥈','🥉'][i]||''}</div></div>`).join('');}
+const TASKS=[['tg','Join Telegram channel','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECT'],
+['grp','Join Telegram group','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECTGROUP'],
+['x','Follow VEXORA on X','+1,000 points',1000,'https://x.com/vexorachain'],
+['site','Visit VEXORA website','+500 points',500,'https://dearone121-create.github.io/vexora-site/'],
+['claim','Join the 1,000 VXR allowlist','+2,000 points',2000,'https://dearone121-create.github.io/vexora-site/join.html'],
+['mint','See VXR on MintMe','+500 points',500,'https://www.mintme.com/token/VXR']];
+function renderTasks(){$('tasks').innerHTML=TASKS.map(t=>`<div class="item"><div><b>${t[1]}</b><small>${t[2]}</small></div>
+<button class="act" ${S.tasks[t[0]]?'disabled':''} onclick="doTask('${t[0]}')">${S.tasks[t[0]]?'Done ✓':'Start'}</button></div>`).join('');}
+window.doTask=id=>{const t=TASKS.find(x=>x[0]==id);window.open(t[4],'_blank');
+setTimeout(()=>{if(!S.tasks[id]){S.tasks[id]=1;S.points+=t[3];alert('+'+t[3].toLocaleString()+' points');show();}},1500);};
+const BOOSTS=[['tap','Stronger tap','+1 per tap',1000],['energy','Bigger energy','+500 max energy',1500],['auto','Auto miner','+100 points / hour',3000]];
+function renderBoosts(){$('boosts').innerHTML=BOOSTS.map(b=>{const lvl=S.boosts[b[0]]||0,cost=b[3]*(lvl+1);
+return `<div class="item"><div><b>${b[1]} <small style="display:inline">Lv ${lvl}</small></b><small>${b[2]}</small></div>
+<button class="act" ${S.points<cost?'disabled':''} onclick="buy('${b[0]}')">${cost.toLocaleString()}</button></div>`;}).join('');}
+window.buy=id=>{const b=BOOSTS.find(x=>x[0]==id),lvl=S.boosts[id]||0,cost=b[3]*(lvl+1);
+if(S.points<cost)return;S.points-=cost;S.boosts[id]=lvl+1;
+if(id=='tap')S.perTap++; if(id=='energy'){S.maxEnergy+=500;S.energy+=500;} if(id=='auto')S.auto+=100; show();};
+$('daily').onclick=()=>{const today=new Date().toDateString();
+if(S.daily===today){alert('Already claimed today. Come back tomorrow.');return;}
+S.daily=today;S.points+=500;alert('+500 points');show();};
+const uid=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||S.code;
+const inviteUrl='https://t.me/VEXORACRYPTOPROJECT?start=ref_'+uid;
+$('inviteLink').textContent=inviteUrl;
+$('friendCount').textContent=S.friends;$('friendEarned').textContent=(S.friends*5000).toLocaleString();
+const MILES=[[1,5000],[5,30000],[10,75000],[25,250000],[50,600000],[100,1500000]];
+$('milestones').innerHTML=MILES.map(m=>`<div class="item"><div><b>Invite ${m[0]} friend${m[0]>1?'s':''}</b><small>Bonus +${m[1].toLocaleString()} points</small></div><div>${S.friends>=m[0]?'✅':'🔒'}</div></div>`).join('');
+$('shareInvite').onclick=()=>{const text='Join VEXORA Tap with me 👆 Earn points, get 5,000 bonus points and free 1,000 VXR allowlist 🎁';
+const u='https://t.me/share/url?url='+encodeURIComponent(inviteUrl)+'&text='+encodeURIComponent(text);
+if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');};
+$('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl);alert('Invite link copied');}catch(e){alert(inviteUrl);}};
+show();
+</script></body></html>
