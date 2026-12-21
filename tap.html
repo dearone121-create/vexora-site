@@ -25,17 +25,21 @@ body{background:radial-gradient(600px 400px at 50% -10%,#3b2a8f,transparent),#07
 .progress div{height:100%;background:linear-gradient(90deg,#7b5cff,#22d3ee);width:0%}
 .points{text-align:center;font-size:48px;font-weight:900;margin-top:18px}
 .sub{text-align:center;color:#9aa3c7}
-.coinwrap{display:flex;justify-content:center;margin:26px 0 8px;position:relative}
-.coinwrap:before,.coinwrap:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(167,139,250,.35);pointer-events:none}
-.coinwrap:before{width:320px;height:320px;animation:pulse 2.4s infinite}
-.coinwrap:after{width:370px;height:370px;border-color:rgba(167,139,250,.16);animation:pulse 2.4s .8s infinite}
-@keyframes pulse{0%{opacity:.9}50%{opacity:.25}100%{opacity:.9}}
-.ranks{display:flex;justify-content:space-between;gap:6px;margin-top:18px}
-.ranks div{flex:1;text-align:center;background:#111633;border:1px solid #262d5c;border-radius:14px;padding:10px 2px;font-size:11px;color:#9aa3c7}
-.ranks div b{display:block;font-size:20px;margin-bottom:3px}
-.ranks div.on{border-color:#a78bfa;color:#fff;background:#241a5e;box-shadow:0 0 18px rgba(124,92,255,.45)}
-#coin{width:270px;height:270px;position:relative;border-radius:50%;border:6px solid #8b7bff;cursor:pointer;color:#fff;font-size:58px;font-weight:900;letter-spacing:2px;background:radial-gradient(circle at 32% 28%,#c4b5fd,#6d28d9 45%,#2e1065 78%);box-shadow:0 0 0 14px rgba(124,92,255,.12),0 24px 60px rgba(109,40,217,.55),inset 0 -18px 34px rgba(0,0,0,.45);transition:transform .06s;touch-action:manipulation;user-select:none}
-#coin:active{transform:scale(.93) rotate(-1deg)}
+.coinwrap{display:flex;justify-content:center;margin:22px 0 8px}
+#coin{width:270px;height:270px;position:relative;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:110px;font-weight:900;letter-spacing:0;
+background:
+radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),
+radial-gradient(circle at 50% 50%,#a78bfa 0%,#7c3aed 42%,#4c1d95 72%,#2e1065 100%);
+box-shadow:
+0 0 0 10px #5b21b6,0 0 0 14px #c4b5fd,0 0 0 22px #3b1478,
+0 34px 55px rgba(0,0,0,.65),0 0 70px rgba(139,92,246,.75),
+inset 0 18px 28px rgba(255,255,255,.45),inset 0 -26px 38px rgba(0,0,0,.55),inset 18px 0 34px rgba(255,255,255,.14),inset -18px 0 34px rgba(0,0,0,.35);
+text-shadow:0 3px 0 #4c1d95,0 6px 0 rgba(46,16,101,.8),0 10px 22px rgba(0,0,0,.6);
+transition:transform .08s;touch-action:manipulation;user-select:none;transform:perspective(700px) rotateX(6deg)}
+#coin:before{content:'';position:absolute;inset:22px;border-radius:50%;border:3px solid rgba(221,214,254,.55);
+box-shadow:inset 0 4px 10px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)}
+#coin:after{content:'VXR';position:absolute;left:0;right:0;bottom:52px;font-size:26px;letter-spacing:6px;color:#ddd6fe;text-shadow:0 2px 0 #4c1d95,0 4px 10px rgba(0,0,0,.6)}
+#coin:active{transform:perspective(700px) rotateX(14deg) rotateY(-5deg) scale(.94)}
 .energy{text-align:center;font-size:17px;margin-top:14px}
 .bar{height:12px;background:#161b36;border-radius:99px;margin:8px auto 0;max-width:320px;overflow:hidden}
 .bar div{height:100%;background:linear-gradient(90deg,#f59e0b,#facc15)}
@@ -76,7 +80,7 @@ button.act:disabled{opacity:.4}
  <div class="card"><div class="rankrow"><div class="rank" id="rank">🥉 Bronze</div><div class="next" id="nextRank"></div></div>
  <div class="progress"><div id="rankBar"></div></div></div>
  <div class="points" id="points">0</div><div class="sub">VXR points</div>
- <div class="coinwrap"><button id="coin">VXR</button></div>
+ <div class="coinwrap"><button id="coin">V</button></div>
  <div class="energy">⚡ <span id="energy">1000</span> / <span id="maxEnergy">1000</span></div>
  <div class="bar"><div id="energyBar"></div></div>
  <div class="sub" id="energyTimer" style="margin-top:8px;font-size:13px"></div>
@@ -88,11 +92,7 @@ button.act:disabled{opacity:.4}
   <div class="stat"><b id="perHour">0</b><div>Auto / hour</div></div>
   <div class="stat"><b id="totalTaps">0</b><div>Total taps</div></div>
  </div>
- <div class="ranks" id="rankRow">
-<div data-r="Bronze"><b>🥉</b>Bronze</div><div data-r="Silver"><b>🥈</b>Silver</div>
-<div data-r="Gold"><b>🥇</b>Gold</div><div data-r="Diamond"><b>💎</b>Diamond</div>
-<div data-r="Legend"><b>👑</b>Legend</div></div>
-<div class="note">Test version. Points are saved on this device only.<br>In the full game they will be saved on a server and converted to VXR.</div>
+ <div class="note">Test version. Points are saved on this device only.<br>In the full game they will be saved on a server and converted to VXR.</div>
 </section>
 
 <section class="page" id="page-rank"><h2>🏆 Leaderboard</h2><div id="board"></div>
@@ -134,7 +134,6 @@ $('totalTaps').textContent=S.taps.toLocaleString();$('rank').textContent=r.cur[1
 if(r.next){$('nextRank').textContent=(r.next[0]-S.points).toLocaleString()+' to '+r.next[1];
 $('rankBar').style.width=Math.min(100,(S.points-r.cur[0])/(r.next[0]-r.cur[0])*100)+'%';}
 else{$('nextRank').textContent='Top rank';$('rankBar').style.width='100%';}
-document.querySelectorAll('#rankRow div').forEach(d=>d.classList.toggle('on',r.cur[1].includes(d.dataset.r)));
 save();renderBoard();renderTasks();renderBoosts();}
 $('coin').addEventListener('click',e=>{if(S.energy<S.perTap){alert('Out of energy. Wait for the timer or buy a refill.');return;}
 S.energy-=S.perTap;S.points+=S.perTap;S.taps++;
