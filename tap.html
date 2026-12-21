@@ -86,6 +86,8 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
  <div class="energy">⚡ <span id="energy">1000</span> / <span id="maxEnergy">1000</span></div>
  <div class="bar"><div id="energyBar"></div></div>
  <div class="sub" id="energyTimer" style="margin-top:8px;font-size:13px"></div>
+<button onclick="addVXR()" style="display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:800;font-size:16px">➕ Add VXR to Wallet</button>
+
  <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
  <button class="act" id="freeRefill">Free refill</button>
  <button class="act" id="paidRefill">Full refill · 500 pts</button></div>
@@ -200,8 +202,7 @@ const u='https://t.me/share/url?url='+encodeURIComponent(inviteUrl)+'&text='+enc
 if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');};
 $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl);alert('Invite link copied');}catch(e){alert(inviteUrl);}};
 show();
-</script><button onclick="addVXR()" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)">➕ Add VXR to Wallet</button>
-<script>
+</script><script>
 async function addVXR(){
  const a='0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf';
  if(window.ethereum){
