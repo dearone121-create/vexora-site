@@ -200,4 +200,15 @@ const u='https://t.me/share/url?url='+encodeURIComponent(inviteUrl)+'&text='+enc
 if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');};
 $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl);alert('Invite link copied');}catch(e){alert(inviteUrl);}};
 show();
-</script></body></html>
+</script><button onclick="addVXR()" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)">➕ Add VXR to Wallet</button>
+<script>
+async function addVXR(){
+ const a='0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf';
+ if(window.ethereum){
+  try{await ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:a,symbol:'VXR',decimals:18,image:location.origin+location.pathname.replace(/tap\.html$/,'logo.png')}}});return;}catch(e){}
+ }
+ try{await navigator.clipboard.writeText(a);alert('Contract copied. Open Trust Wallet > Add token > paste contract.');}
+ catch(e){alert(a);}
+}
+</script>
+</body></html>
