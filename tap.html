@@ -100,7 +100,7 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 </section>
 
 <section class="page" id="page-rank"><h2>🏆 Leaderboard</h2><div id="board"></div>
-<div class="note">Demo ranks for now. Real players will appear here after the server is connected.</div></section>
+<div class="note">Real players, updated live.</div></section>
 
 <section class="page" id="page-tasks"><h2>🎯 Tasks</h2><div id="tasks"></div></section>
 
@@ -237,6 +237,24 @@ async function addVXR(){
    const amt=pending;pending=0;
    fetch(API+'/tap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),amount:amt})}).catch(()=>{pending+=amt;});
  },10000);
+})();
+</script>
+<script>
+(function(){
+ const API='https://vexora-ref.vexora-cryptoproject.workers.dev';
+ const tg=window.Telegram&&Telegram.WebApp;
+ const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&String(tg.initDataUnsafe.user.id);
+ function board(){
+  fetch(API+'/leaderboard').then(r=>r.json()).then(list=>{
+   const el=document.getElementById('board'); if(!el)return;
+   el.innerHTML=list.map((u,i)=>{
+    const medal=['🥇','🥈','🥉'][i]||('#'+(i+1));
+    const name=u.id===uid?'You ⭐':'Player …'+String(u.id).slice(-4);
+    return '<div class="item"><div><b>'+medal+' '+name+'</b></div><div><b>'+Math.floor(u.points).toLocaleString()+'</b></div></div>';
+   }).join('')||'<div class="note">No players yet</div>';
+  }).catch(()=>{});
+ }
+ board(); setInterval(board,15000);
 })();
 </script>
 </body></html>
