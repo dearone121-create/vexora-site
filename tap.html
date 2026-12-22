@@ -192,7 +192,7 @@ $('daily').onclick=()=>{const today=new Date().toDateString();
 if(S.daily===today){alert('Already claimed today. Come back tomorrow.');return;}
 S.daily=today;S.points+=500;alert('+500 points');show();};
 const uid=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||S.code;
-const inviteUrl='https://t.me/VEXORACRYPTOPROJECT?start=ref_'+uid;
+const inviteUrl='https://t.me/VEXORATapBot?start=ref_'+uid;
 $('inviteLink').textContent=inviteUrl;
 $('friendCount').textContent=S.friends;$('friendEarned').textContent=(S.friends*5000).toLocaleString();
 const MILES=[[1,5000],[5,30000],[10,75000],[25,250000],[50,600000],[100,1500000]];
