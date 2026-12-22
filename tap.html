@@ -118,10 +118,11 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 <button class="act" id="shareInvite">Share invite</button><button class="act" id="copyInvite">Copy link</button></div></div>
 <div class="grid"><div class="stat"><b id="friendCount">0</b><div>Friends joined</div></div>
 <div class="stat"><b id="friendEarned">0</b><div>Points earned</div></div>
-<div class="stat"><b>10%</b><div>Of friends' taps</div></div></div>
+<div class="stat"><b>5%</b><div>Of friends' taps</div></div></div>
 <h2>🏅 Invite milestones</h2><div id="milestones"></div>
 <div class="note">Invite counting needs the server and Telegram bot. This page is ready for it; friends will be counted automatically once connected.</div></section>
 
+<h2>🌳 Your invite tree</h2><div id="inviteTree"><div class="note">Loading your tree…</div></div></section>
 <section class="page" id="page-profile"><h2>👤 Profile</h2>
 <div class="card" style="text-align:center">
 <img id="profPic" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:#1e2560" alt="">
@@ -332,6 +333,36 @@ async function addVXR(){
  S.lastSeen=now;save();show();
  setInterval(()=>{S.lastSeen=Date.now();save();},5000);
  document.addEventListener('visibilitychange',()=>{S.lastSeen=Date.now();save();});
+})();
+</script>
+<script>
+(function(){
+ const API='https://vexora-ref.vexora-cryptoproject.workers.dev';
+ const tg=window.Telegram&&Telegram.WebApp;
+ const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&String(tg.initDataUnsafe.user.id);
+ if(!uid)return;
+ const RATES=['5%','3%','1%','0.5%','0.1%','0.005%'];
+ function tree(){
+  fetch(API+'/tree?id='+uid).then(r=>r.json()).then(d=>{
+   const el=document.getElementById('inviteTree');if(!el)return;
+   let html='';
+   RATES.forEach((rate,i)=>{
+    const rows=(d.levels&&d.levels[i])||[];
+    html+='<div class="card"><b>Stage '+(i+1)+' · you earn '+rate+'</b> <span style="color:#9aa3c7">('+rows.length+' '+(rows.length===1?'person':'people')+')</span>';
+    if(rows.length){
+     html+=rows.map(u=>{
+      const nm=u.username?'@'+u.username:(u.name||('Player …'+String(u.id).slice(-4)));
+      return '<div class="item"><div><b>'+nm+'</b><small>Stage '+(i+1)+' · '+rate+' commission</small></div><div><b>'+Math.floor(u.points).toLocaleString()+'</b></div></div>';
+     }).join('');
+    }else{
+     html+='<div class="note">No one at this stage yet.</div>';
+    }
+    html+='</div>';
+   });
+   el.innerHTML=html;
+  }).catch(()=>{});
+ }
+ tree();setInterval(tree,20000);
 })();
 </script>
 </body></html>
