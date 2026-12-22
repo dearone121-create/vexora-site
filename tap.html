@@ -133,7 +133,7 @@ const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('vxr_game',JSON.stringify(S));}
 function rankInfo(){let cur=ranks[0],next=null;for(let i=0;i<ranks.length;i++){if(S.points>=ranks[i][0])cur=ranks[i];else{next=ranks[i];break;}}return{cur,next};}
 function show(){const r=rankInfo();$('points').textContent=S.points.toLocaleString();$('energy').textContent=S.energy;$('maxEnergy').textContent=S.maxEnergy;
-$('energyBar').style.width=(S.energy/S.maxEnergy*100)+'%';$('perTap').textContent='+'+S.perTap;$('perHour').textContent=S.auto.toLocaleString();
+$('energyBar').style.width=(S.energy/S.maxEnergy*100)+'%';$('perTap').textContent='+'+S.perTap;$('perHour').textContent=(50+S.auto).toLocaleString();
 $('totalTaps').textContent=S.taps.toLocaleString();$('rank').textContent=r.cur[1];$('streak').textContent='🔥 Day '+S.streak;
 if(r.next){$('nextRank').textContent=(r.next[0]-S.points).toLocaleString()+' to '+r.next[1];
 $('rankBar').style.width=Math.min(100,(S.points-r.cur[0])/(r.next[0]-r.cur[0])*100)+'%';}
@@ -147,7 +147,7 @@ if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');show();});
 let tick=0;
 setInterval(()=>{tick++;let c=false;
 if(tick%5===0&&S.energy<S.maxEnergy){S.energy++;c=true;}
-if(tick%3===0&&S.auto>0){S.autoAcc=(S.autoAcc||0)+S.auto/3600*3;const whole=Math.floor(S.autoAcc);if(whole>0){S.points+=whole;S.autoAcc-=whole;c=true;}}
+if(tick%3===0){S.autoAcc=(S.autoAcc||0)+(50+S.auto)/3600*3;const whole=Math.floor(S.autoAcc);if(whole>0){S.points+=whole;S.autoAcc-=whole;c=true;}}
 const left=S.maxEnergy-S.energy,secs=left*5;
 $('energyTimer').textContent=left<=0?'Energy full':('⏳ +1 energy every 5 seconds · Full in '+Math.floor(secs/60)+'m '+(secs%60)+'s');
 const today=new Date().toDateString(); if(S.refillDay!==today){S.refillDay=today;S.refills=3;}
@@ -217,10 +217,12 @@ async function addVXR(){
  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
  if(!uid)return;
  const inv=(tg.initDataUnsafe.start_param||'').replace('ref_','');
+ let lastSync=null;
  function sync(){
-  fetch(API+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),points:S.points})})
+  const delta=lastSync===null?0:S.points-lastSync;
+  fetch(API+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),points:S.points,delta:delta,first:lastSync===null})})
   .then(r=>r.json()).then(d=>{
-    if(typeof d.points==='number'&&d.points>S.points){S.points=d.points;}
+    if(typeof d.points==='number'){S.points=d.points;lastSync=d.points;}
     if(typeof d.friends==='number'){S.friends=d.friends;const f=document.getElementById('friendCount');if(f)f.textContent=d.friends;}
     save();show();
   }).catch(()=>{});
