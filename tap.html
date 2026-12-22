@@ -147,7 +147,7 @@ if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');show();});
 let tick=0;
 setInterval(()=>{tick++;let c=false;
 if(tick%5===0&&S.energy<S.maxEnergy){S.energy++;c=true;}
-if(tick%3===0&&S.auto>0){S.points+=Math.round(S.auto/3600*3);c=true;}
+if(tick%3===0&&S.auto>0){S.autoAcc=(S.autoAcc||0)+S.auto/3600*3;const whole=Math.floor(S.autoAcc);if(whole>0){S.points+=whole;S.autoAcc-=whole;c=true;}}
 const left=S.maxEnergy-S.energy,secs=left*5;
 $('energyTimer').textContent=left<=0?'Energy full':('⏳ +1 energy every 5 seconds · Full in '+Math.floor(secs/60)+'m '+(secs%60)+'s');
 const today=new Date().toDateString(); if(S.refillDay!==today){S.refillDay=today;S.refills=3;}
