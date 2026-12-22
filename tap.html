@@ -124,7 +124,7 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 <div id="profUser" style="color:#9aa3c7"></div>
 <div id="profRank" style="margin-top:6px"></div>
 </div>
-<div class="card"><b>💰 Reward wallet (BEP20)</b>
+<div class="card"><b>💰 Reward wallet (ETH)</b>
 <div class="note">Paste your public wallet address here. Rewards will be sent to this wallet. Never share your private key or seed phrase.</div>
 <input id="walletInput" placeholder="0x..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #262d5c;background:#111633;color:#fff;margin-top:8px">
 <button class="act" id="saveWallet" style="margin-top:10px;width:100%">Save wallet</button>
@@ -302,7 +302,7 @@ async function addVXR(){
   const btn=document.getElementById('saveWallet');
   if(btn)btn.onclick=()=>{
    const w=document.getElementById('walletInput').value.trim();
-   if(!/^0x[0-9a-fA-F]{40}$/.test(w)){document.getElementById('walletMsg').textContent='❌ This does not look like a BEP20 wallet address (0x + 40 characters).';return;}
+   if(!/^0x[0-9a-fA-F]{40}$/.test(w)){document.getElementById('walletMsg').textContent='❌ This does not look like an ETH wallet address (0x + 40 characters).';return;}
    fetch(API+'/wallet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid,wallet:w})})
    .then(()=>{document.getElementById('walletMsg').textContent='✅ Wallet saved. Rewards will go to this wallet.';})
    .catch(()=>{document.getElementById('walletMsg').textContent='❌ Could not save, try again.';});
