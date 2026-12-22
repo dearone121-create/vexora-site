@@ -212,4 +212,26 @@ async function addVXR(){
  catch(e){alert(a);}
 }
 </script>
+<script>
+(function(){
+ const API='https://vexora-ref.vexora-cryptoproject.workers.dev';
+ const tg=window.Telegram&&Telegram.WebApp;
+ const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
+ if(!uid)return;
+ const inv=(tg.initDataUnsafe.start_param||'').replace('ref_','');
+ fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv})})
+ .then(()=>fetch(API+'/me?id='+uid)).then(r=>r.json()).then(d=>{
+   const f=document.getElementById('friendCount'); if(f)f.textContent=d.friends;
+ }).catch(()=>{});
+ let pending=0;
+ document.addEventListener('click',e=>{
+   if(e.target.closest('#coin'))pending++;
+ },true);
+ setInterval(()=>{
+   if(!pending)return;
+   const amt=pending; pending=0;
+   fetch(API+'/tap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),amount:amt})}).catch(()=>{pending+=amt;});
+ },10000);
+})();
+</script>
 </body></html>
