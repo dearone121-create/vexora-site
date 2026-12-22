@@ -68,6 +68,7 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 <button class="mitem" data-p="rank">🏆<span>Rank<small>Leaderboard</small></span></button>
 <button class="mitem" data-p="tasks">🎯<span>Tasks<small>Earn extra points</small></span></button>
 <button class="mitem" data-p="boost">🚀<span>Boost<small>Upgrade and daily reward</small></span></button>
+<button class="mitem" data-p="profile">👤<span>Profile<small>Name, photo and wallet</small></span></button>
 <button class="mitem" data-p="invite">👥<span>Invite<small>Earn with friends</small></span></button>
 <h3>VEXORA</h3>
 <a class="mitem" href="https://dearone121-create.github.io/vexora-site/join.html" target="_blank">🎁<span>Free 1,000 VXR<small>Join the allowlist</small></span></a>
@@ -99,7 +100,7 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
  <div class="note">Test version. Points are saved on this device only.<br>In the full game they will be saved on a server and converted to VXR.</div>
 </section>
 
-<section class="page" id="page-rank"><h2>🏆 Leaderboard</h2><div id="board"></div>
+<section class="page" id="page-rank"><h2>🏆 Leaderboard</h2><div id="rankTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><div id="board"></div>
 <div class="note">Real players, updated live.</div></section>
 
 <section class="page" id="page-tasks"><h2>🎯 Tasks</h2><div id="tasks"></div></section>
@@ -116,6 +117,18 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 <h2>🏅 Invite milestones</h2><div id="milestones"></div>
 <div class="note">Invite counting needs the server and Telegram bot. This page is ready for it; friends will be counted automatically once connected.</div></section>
 
+<section class="page" id="page-profile"><h2>👤 Profile</h2>
+<div class="card" style="text-align:center">
+<img id="profPic" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:#1e2560" alt="">
+<div id="profName" style="font-size:22px;font-weight:800;margin-top:10px">Player</div>
+<div id="profUser" style="color:#9aa3c7"></div>
+<div id="profRank" style="margin-top:6px"></div>
+</div>
+<div class="card"><b>💰 Reward wallet (BEP20)</b>
+<div class="note">Paste your public wallet address here. Rewards will be sent to this wallet. Never share your private key or seed phrase.</div>
+<input id="walletInput" placeholder="0x..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #262d5c;background:#111633;color:#fff;margin-top:8px">
+<button class="act" id="saveWallet" style="margin-top:10px;width:100%">Save wallet</button>
+<div id="walletMsg" class="note"></div></div></section>
 <section class="page" id="page-boost"><h2>🚀 Boosts</h2><div id="boosts"></div>
 <h2>⚡ Energy shop</h2>
 <div class="item"><div><b>Full refill</b><small>Fill energy now</small></div><button class="act" onclick="buyEnergy('full')">500 pts</button></div>
@@ -234,7 +247,7 @@ async function addVXR(){
     save();show();
   }).catch(()=>{});
  }
- fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv})})
+ fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv,name:(tg.initDataUnsafe.user.first_name||''),username:(tg.initDataUnsafe.user.username||'')})})
  .then(()=>sync()).catch(()=>{});
  let pending=0;
  document.addEventListener('click',e=>{if(e.target.closest('#coin'))pending++;},true);
@@ -250,18 +263,51 @@ async function addVXR(){
 (function(){
  const API='https://vexora-ref.vexora-cryptoproject.workers.dev';
  const tg=window.Telegram&&Telegram.WebApp;
- const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&String(tg.initDataUnsafe.user.id);
- function board(){
-  fetch(API+'/leaderboard').then(r=>r.json()).then(list=>{
-   const el=document.getElementById('board'); if(!el)return;
-   el.innerHTML=list.map((u,i)=>{
-    const medal=['🥇','🥈','🥉'][i]||('#'+(i+1));
-    const name=u.id===uid?'You ⭐':'Player …'+String(u.id).slice(-4);
-    return '<div class="item"><div><b>'+medal+' '+name+'</b></div><div><b>'+Math.floor(u.points).toLocaleString()+'</b></div></div>';
-   }).join('')||'<div class="note">No players yet</div>';
-  }).catch(()=>{});
+ const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+ const uid=user&&String(user.id);
+ const RANKS=[[0,'🥉 Bronze'],[5000,'🥈 Silver'],[25000,'🥇 Gold'],[100000,'💎 Diamond'],[500000,'👑 Legend']];
+ let sel=null,list=[];
+ function rankOf(p){let r=0;RANKS.forEach((x,i)=>{if(p>=x[0])r=i;});return r;}
+ function draw(){
+  const tabs=document.getElementById('rankTabs'),el=document.getElementById('board');
+  if(!tabs||!el)return;
+  if(sel===null)sel=rankOf(S.points);
+  tabs.innerHTML=RANKS.map((r,i)=>'<button class="act" data-r="'+i+'" style="'+(i===sel?'background:#7b5cff;':'opacity:.65;')+'">'+r[1]+'</button>').join('');
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.r);draw();});
+  const rows=list.filter(u=>rankOf(u.points)===sel);
+  el.innerHTML=rows.map((u,i)=>{
+   const medal=['🥇','🥈','🥉'][i]||('#'+(i+1));
+   const nm=u.username?'@'+u.username:(u.name||('Player …'+String(u.id).slice(-4)));
+   const me=u.id===uid?' ⭐ You':'';
+   return '<div class="item"><div><b>'+medal+' '+nm+me+'</b><small>'+RANKS[sel][1]+'</small></div><div><b>'+Math.floor(u.points).toLocaleString()+'</b></div></div>';
+  }).join('')||'<div class="note">No players in this rank yet. Be the first!</div>';
  }
- board(); setInterval(board,15000);
+ function board(){
+  fetch(API+'/leaderboard').then(r=>r.json()).then(d=>{list=d;draw();}).catch(()=>{});
+ }
+ board();setInterval(board,15000);
+ const badge=document.getElementById('rank');
+ if(badge){badge.style.cursor='pointer';badge.title='See your rank list';
+  badge.onclick=()=>{sel=rankOf(S.points);draw();const b=document.querySelector('.mitem[data-p="rank"]');if(b)b.click();};}
+ if(user){
+  const nm=document.getElementById('profName'),un=document.getElementById('profUser'),pic=document.getElementById('profPic');
+  if(nm)nm.textContent=(user.first_name||'Player')+(user.last_name?' '+user.last_name:'');
+  if(un)un.textContent=user.username?'@'+user.username:'No Telegram username';
+  if(pic&&user.photo_url)pic.src=user.photo_url;
+  const pr=document.getElementById('profRank');
+  setInterval(()=>{if(pr)pr.textContent=RANKS[rankOf(S.points)][1]+' · '+Math.floor(S.points).toLocaleString()+' points';},2000);
+  fetch(API+'/me?id='+uid).then(r=>r.json()).then(d=>{
+   const w=document.getElementById('walletInput');if(w&&d.wallet)w.value=d.wallet;
+  }).catch(()=>{});
+  const btn=document.getElementById('saveWallet');
+  if(btn)btn.onclick=()=>{
+   const w=document.getElementById('walletInput').value.trim();
+   if(!/^0x[0-9a-fA-F]{40}$/.test(w)){document.getElementById('walletMsg').textContent='❌ This does not look like a BEP20 wallet address (0x + 40 characters).';return;}
+   fetch(API+'/wallet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid,wallet:w})})
+   .then(()=>{document.getElementById('walletMsg').textContent='✅ Wallet saved. Rewards will go to this wallet.';})
+   .catch(()=>{document.getElementById('walletMsg').textContent='❌ Could not save, try again.';});
+  };
+ }
 })();
 </script>
 <script>
