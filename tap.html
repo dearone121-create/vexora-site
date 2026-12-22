@@ -257,4 +257,17 @@ async function addVXR(){
  board(); setInterval(board,15000);
 })();
 </script>
+<script>
+(function(){
+ const now=Date.now();
+ if(S.lastSeen){
+  const secs=Math.min((now-S.lastSeen)/1000,24*3600);
+  const gain=Math.floor(secs*(50+S.auto)/3600);
+  if(gain>0){S.points+=gain;setTimeout(()=>alert('🤖 Auto bot earned +'+gain.toLocaleString()+' points while you were away!'),800);}
+ }
+ S.lastSeen=now;save();show();
+ setInterval(()=>{S.lastSeen=Date.now();save();},5000);
+ document.addEventListener('visibilitychange',()=>{S.lastSeen=Date.now();save();});
+})();
+</script>
 </body></html>
