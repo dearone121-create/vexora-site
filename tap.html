@@ -219,17 +219,22 @@ async function addVXR(){
  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
  if(!uid)return;
  const inv=(tg.initDataUnsafe.start_param||'').replace('ref_','');
+ function sync(){
+  fetch(API+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),points:S.points})})
+  .then(r=>r.json()).then(d=>{
+    if(typeof d.points==='number'&&d.points>S.points){S.points=d.points;}
+    if(typeof d.friends==='number'){S.friends=d.friends;const f=document.getElementById('friendCount');if(f)f.textContent=d.friends;}
+    save();show();
+  }).catch(()=>{});
+ }
  fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv})})
- .then(()=>fetch(API+'/me?id='+uid)).then(r=>r.json()).then(d=>{
-   const f=document.getElementById('friendCount'); if(f)f.textContent=d.friends;
- }).catch(()=>{});
+ .then(()=>sync()).catch(()=>{});
  let pending=0;
- document.addEventListener('click',e=>{
-   if(e.target.closest('#coin'))pending++;
- },true);
+ document.addEventListener('click',e=>{if(e.target.closest('#coin'))pending++;},true);
  setInterval(()=>{
+   sync();
    if(!pending)return;
-   const amt=pending; pending=0;
+   const amt=pending;pending=0;
    fetch(API+'/tap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),amount:amt})}).catch(()=>{pending+=amt;});
  },10000);
 })();
