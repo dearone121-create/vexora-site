@@ -80,6 +80,11 @@ button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,
 </aside>
 
 <section class="page active" id="page-tap">
+ <div id="topProfile" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer">
+<img id="topPic" style="width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1e2560;border:2px solid #7b5cff" alt="">
+<div style="flex:1;text-align:left"><b id="topName">Player</b><div id="topUser" style="color:#9aa3c7;font-size:12px"></div></div>
+<div style="font-size:22px">👤</div></div>
+
  <div class="card"><div class="rankrow"><div class="rank" id="rank">🥉 Bronze</div><div class="next" id="nextRank"></div></div>
  <div class="progress"><div id="rankBar"></div></div></div>
  <div class="points" id="points">0</div><div class="sub">VXR points</div>
@@ -294,6 +299,12 @@ async function addVXR(){
   if(nm)nm.textContent=(user.first_name||'Player')+(user.last_name?' '+user.last_name:'');
   if(un)un.textContent=user.username?'@'+user.username:'No Telegram username';
   if(pic&&user.photo_url)pic.src=user.photo_url;
+  const tp=document.getElementById('topPic'),tn=document.getElementById('topName'),tu=document.getElementById('topUser');
+  if(tp&&user.photo_url)tp.src=user.photo_url;
+  if(tn)tn.textContent=(user.first_name||'Player')+(user.last_name?' '+user.last_name:'');
+  if(tu)tu.textContent=user.username?'@'+user.username:'';
+  const top=document.getElementById('topProfile');
+  if(top)top.onclick=()=>{const b=document.querySelector('.mitem[data-p="profile"]');if(b)b.click();};
   const pr=document.getElementById('profRank');
   setInterval(()=>{if(pr)pr.textContent=RANKS[rankOf(S.points)][1]+' · '+Math.floor(S.points).toLocaleString()+' points';},2000);
   fetch(API+'/me?id='+uid).then(r=>r.json()).then(d=>{
