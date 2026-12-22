@@ -168,9 +168,7 @@ $('menuBtn').onclick=()=>menu(true);$('closeBtn').onclick=()=>menu(false);overla
 document.querySelectorAll('.mitem[data-p]').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('.mitem[data-p]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+b.dataset.p).classList.add('active');menu(false);});
-const demo=[['CryptoKing',482300],['MoonHunter',391750],['VXRWhale',287400],['TapMaster',196200],['DiamondHands',124900],['EarlyBird',87300],['NightTrader',54200]];
-function renderBoard(){let rows=[...demo.map(d=>({n:d[0],p:d[1]})),{n:'You',p:S.points,me:1}].sort((a,b)=>b.p-a.p);
-$('board').innerHTML=rows.map((r,i)=>`<div class="item ${r.me?'me':''}"><div><b>#${i+1} ${r.n}</b><small>${r.p.toLocaleString()} points</small></div><div>${['🥇','🥈','🥉'][i]||''}</div></div>`).join('');}
+function renderBoard(){}
 const TASKS=[['tg','Join Telegram channel','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECT'],
 ['grp','Join Telegram group','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECTGROUP'],
 ['x','Follow VEXORA on X','+1,000 points',1000,'https://x.com/vexorachain'],
