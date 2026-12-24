@@ -364,4 +364,21 @@ async function addVXR(){
  tree();setInterval(tree,20000);
 })();
 </script>
+<script>
+(function(){
+ try{
+  const now=Date.now();
+  const last=Number(localStorage.getItem('vxr_last')||0);
+  if(last&&now>last&&typeof S!=='undefined'){
+   const gain=Math.floor((now-last)/5000);
+   if(gain>0){S.energy=Math.min(S.maxEnergy,S.energy+gain);}
+  }
+  localStorage.setItem('vxr_last',String(now));
+  setInterval(()=>{localStorage.setItem('vxr_last',String(Date.now()));},5000);
+  document.addEventListener('visibilitychange',()=>{localStorage.setItem('vxr_last',String(Date.now()));});
+  window.addEventListener('beforeunload',()=>{localStorage.setItem('vxr_last',String(Date.now()));});
+  if(typeof show==='function')show();
+ }catch(e){}
+})();
+</script>
 </body></html>
