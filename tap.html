@@ -58,7 +58,10 @@ background-attachment:fixed}
 @keyframes floaty{0%,100%{transform:perspective(700px) rotateX(6deg) translateY(0)}50%{transform:perspective(700px) rotateX(2deg) rotateY(4deg) translateY(-10px)}}
 button.act{box-shadow:0 10px 22px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.45)}
 .progress div,.bar div{box-shadow:0 0 16px rgba(56,189,248,.9)}
-</style></head><body>
+</style><script>
+if(location.search.indexOf('reset=1')>-1){localStorage.removeItem('vxr_game');localStorage.removeItem('vxr_last');}
+</script>
+</head><body>
 <div class="top"><button id="menuBtn">☰</button><div class="logo">VEX<span>ORA</span></div><div class="pill" id="streak">🔥 Day 1</div></div>
 <div id="overlay"></div>
 <aside id="drawer"><button id="closeBtn">✕</button><div class="logo">VEX<span>ORA</span></div>
