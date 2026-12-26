@@ -76,7 +76,7 @@ export default{async fetch(req,env){
   const u=await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
   if(!u)return out({error:'join first'});
   let best;
-  if(b.first){best=Math.max(u.points,Math.max(Number(b.points)||0,0));}
+  if(b.first){best=u.points;}
   else{const d=Math.min(Math.max(Number(b.delta)||0,-100000),100000);best=Math.max(u.points+d,0);}
   let state=u.state,stateTime=u.stateTime||0;
   if(b.state&&(Number(b.stateTime)||0)>stateTime){
