@@ -14,7 +14,7 @@ Ethereum VXR:
 0x899c3d3470Cd0398a46A21E4c899786544465369
 
 Ethereum Claim:
-0x88432F5d53E725B452919fdEF2996b4E515f7C31
+0x3c3b6a1bd6efc546424998c4e4a9ee8867c38259
 
 VEXORA Hook (Uniswap V4):
 0xFBC62b377972D7e2D632c697D5516a4bE08100cC
@@ -25,7 +25,7 @@ BNB Smart Chain VXR:
 BNB Claim:
 0x88432F5d53E725B452919fdEF2996b4E515f7C31
 
-Each claim contract holds 100,000,000 VXR. The first allowlist round is coming soon. Eligible wallets will claim 100 VXR once per chain.
+Each claim contract holds 100,000,000 VXR. The first allowlist round is coming soon. Eligible wallets will claim 1,000 VXR once per chain.
 
 Warning: Only trust the contract addresses above. Admins will never ask for your private key or seed phrase.
 

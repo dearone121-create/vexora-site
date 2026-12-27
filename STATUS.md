@@ -13,7 +13,7 @@
 
 ## Official Addresses
 Ethereum VXR: 0x899c3d3470Cd0398a46A21E4c899786544465369
-Ethereum Claim: 0x88432F5d53E725B452919fdEF2996b4E515f7C31
+Ethereum Claim: 0x3c3b6a1bd6efc546424998c4e4a9ee8867c38259
 BNB VXR: 0x899c3d3470Cd0398a46A21E4c899786544465369
 BNB Claim: 0x88432F5d53E725B452919fdEF2996b4E515f7C31
 Hook: 0xFBC62b377972D7e2D632c697D5516a4bE08100cC
@@ -45,7 +45,7 @@ Multisig Treasury (Safe 2 of 3, Ethereum and BNB Chain): 0x0aEa2AaD23F06347198c5
 - Owner wallet left with 0.228 VXR on Ethereum and 100 VXR on BNB Chain
 - Allocation wallets published on website
 - Team vesting: 100,000,000 VXR locked on each chain, linear over 12 months, no owner, no withdraw
-- Ethereum vesting: 0x76328a15cbBdA91e7965bA8e294Ba210d90c09B0
+- Ethereum vesting: 0xe2c7a08751678b91fe1f00c34a7d937048da99e9
 - BNB vesting: 0x33e8e0e85dc4aA7361D898bA3F19B64609471E55
 - Claim V2 on both chains: 0x88432F5d53E725B452919fdEF2996b4E515f7C31
 - Claim V2 has no withdraw and no pause. Root can be locked forever.
