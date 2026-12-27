@@ -80,8 +80,7 @@ footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad
 <p>Fill the form with your wallet address, X username and Telegram username. Never enter your seed phrase or private key. We will never ask for payment.</p>
 <p>The first allowlist round is <b>coming soon</b>. Eligible wallets will be able to claim <b>1,000 VXR</b> once on Ethereum Mainnet.</p>
 <p>Claim is not open yet. To join the first allowlist round, send your wallet address in our <a href="https://t.me/VEXORACRYPTOPROJECTGROUP">Telegram Group</a>. Do not send ETH or VXR to anyone promising a claim.</p>
-<p>Claim Contract:</p>
-<div class="address">0x88432F5d53E725B452919fdEF2996b4E515f7C31</div>
+<p>Ethereum claim contract is being redeployed for the official token. Coming soon.</p>
 <button class="button" id="claimBtn" style="border:0;cursor:not-allowed;opacity:.65" disabled><p>The claim contract has no withdraw and no pause function. Nobody can remove the VXR from it. Only allowlisted wallets can claim.</p>
 Claim Opening Soon</button>
 <p id="claimStatus"></p>
@@ -111,19 +110,13 @@ Claim Opening Soon</button>
 <p><a href="https://bscscan.com/token/0x899c3d3470Cd0398a46A21E4c899786544465369">View Token on BscScan</a></p>
 <p>BNB Claim Contract:</p>
 <div class="address">0x88432F5d53E725B452919fdEF2996b4E515f7C31</div>
-<p>The BNB claim holds 100,000,000 VXR. The first allowlist round is coming soon, claim is not open yet. BNB liquidity is not open yet. Always verify these contract addresses before making transactions.</p>
+<p>The BNB claim holds 100,000,000 VXR. The first allowlist round is coming soon, claim is not open yet. BNB liquidity is live on PancakeSwap V2. Always verify these contract addresses before making transactions.</p>
 </div>
 
 <div class="card">
 <h2>Liquidity</h2>
-<p>VXR / ETH — Uniswap V4</p>
-<p>Position NFT: #548548</p>
-<p>Held by the multisig treasury. Two of three owners must sign to move or withdraw liquidity.</p>
-<p>VEXORA Hook (Uniswap V4):</p>
-<div class="address">0xFBC62b377972D7e2D632c697D5516a4bE08100cC</div>
-<p><a href="https://etherscan.io/address/0xFBC62b377972D7e2D632c697D5516a4bE08100cC">View Hook on Etherscan</a></p>
-<p>The hook pool is not open yet. The hook takes a 1% fee on swaps in its pool, paid to the treasury. The pool fee is 0.9%, so the total swap cost in the hook pool is about 1.9%.</p>
-<a href="https://app.uniswap.org/positions">View Uniswap Position</a>
+<p>Ethereum liquidity pool is being created for the official VXR contract.</p>
+<p>BNB Chain liquidity is live on PancakeSwap V2.</p>
 </div>
 
 
@@ -167,8 +160,7 @@ Claim Opening Soon</button>
 <p>Treasury:</p><div class="address">0x09146b162247CAe9DD7C137F9bE7eB291c78C4ED</div>
 
 
-<p><b>Team Vesting Lock:</b> 100,000,000 VXR on each chain are locked in a vesting contract with no owner and no withdraw function. They unlock linearly over 12 months from 17 Dec 2026 to the Team wallet.</p>
-<p>Ethereum Vesting:</p><div class="address">0x76328a15cbBdA91e7965bA8e294Ba210d90c09B0</div>
+<p><b>Team Vesting Lock:</b> 100,000,000 VXR on BNB Chain are locked in a vesting contract with no owner and no withdraw function. Ethereum vesting is being redeployed for the official token.</p>
 <p>BNB Chain Vesting:</p><div class="address">0x33e8e0e85dc4aA7361D898bA3F19B64609471E55</div>
 
 
@@ -205,7 +197,7 @@ Claim Opening Soon</button>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-const CLAIM_ADDRESS = "0x88432F5d53E725B452919fdEF2996b4E515f7C31";
+const CLAIM_ADDRESS = "";
 const CLAIM_ABI = [
   "function claim(bytes32[] proof) external",
   "function hasClaimed(address) view returns (bool)"
