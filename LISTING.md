@@ -6,10 +6,10 @@ Decimals: 18
 Total Supply: 1,000,000,000 VXR on Ethereum and 1,000,000,000 VXR on BNB Chain
 Max Supply: 1,000,000,000 VXR per chain
 
-Ethereum Contract: 0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf
+Ethereum Contract: 0x899c3d3470Cd0398a46A21E4c899786544465369
 BNB Chain Contract: 0x899c3d3470Cd0398a46A21E4c899786544465369
 
-Ethereum Explorer: https://etherscan.io/token/0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf
+Ethereum Explorer: https://etherscan.io/token/0x899c3d3470Cd0398a46A21E4c899786544465369
 BNB Explorer: https://bscscan.com/token/0x899c3d3470Cd0398a46A21E4c899786544465369
 
 Website: https://dearone121-create.github.io/vexora-site/

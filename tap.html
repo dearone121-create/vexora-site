@@ -223,7 +223,7 @@ $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText(invite
 show();
 </script><script>
 async function addVXR(){
- const a='0xB2E6cB6ce02a9201dD7D6EB3497db7333de8EEcf';
+ const a='0x899c3d3470Cd0398a46A21E4c899786544465369';
  if(window.ethereum){
   try{await ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:a,symbol:'VXR',decimals:18,image:location.origin+location.pathname.replace(/tap\.html$/,'logo.png')}}});return;}catch(e){}
  }
