@@ -74,8 +74,8 @@ if(location.search.indexOf('reset=1')>-1){localStorage.removeItem('vxr_game');lo
 <button class="mitem" data-p="boost">🚀<span>Boost<small>Upgrade and daily reward</small></span></button>
 <button class="mitem" data-p="invite">👥<span>Invite<small>Earn with friends</small></span></button>
 <h3>VEXORA</h3>
-<a class="mitem" href="https://dearone121-create.github.io/vexora-site/join.html" target="_blank">🎁<span>Free 1,000 VXR<small>Join the allowlist</small></span></a>
-<a class="mitem" href="https://dearone121-create.github.io/vexora-site/" target="_blank">🌐<span>Website<small>Full project details</small></span></a>
+<a class="mitem" href="https://vexorachain.com/join.html" target="_blank">🎁<span>Free 1,000 VXR<small>Join the allowlist</small></span></a>
+<a class="mitem" href="https://vexorachain.com/" target="_blank">🌐<span>Website<small>Full project details</small></span></a>
 <a class="mitem" href="https://www.mintme.com/token/VXR" target="_blank">📈<span>MintMe<small>Trade VXR</small></span></a>
 <a class="mitem" href="https://t.me/VEXORACRYPTOPROJECT" target="_blank">📢<span>Telegram Channel<small>News and updates</small></span></a>
 <a class="mitem" href="https://t.me/VEXORACRYPTOPROJECTGROUP" target="_blank">💬<span>Telegram Group<small>Talk with community</small></span></a>
@@ -193,8 +193,8 @@ function renderBoard(){}
 const TASKS=[['tg','Join Telegram channel','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECT'],
 ['grp','Join Telegram group','+1,000 points',1000,'https://t.me/VEXORACRYPTOPROJECTGROUP'],
 ['x','Follow VEXORA on X','+1,000 points',1000,'https://x.com/vexorachain'],
-['site','Visit VEXORA website','+500 points',500,'https://dearone121-create.github.io/vexora-site/'],
-['claim','Join the 1,000 VXR allowlist','+2,000 points',2000,'https://dearone121-create.github.io/vexora-site/join.html'],
+['site','Visit VEXORA website','+500 points',500,'https://vexorachain.com/'],
+['claim','Join the 1,000 VXR allowlist','+2,000 points',2000,'https://vexorachain.com/join.html'],
 ['mint','See VXR on MintMe','+500 points',500,'https://www.mintme.com/token/VXR']];
 function renderTasks(){$('tasks').innerHTML=TASKS.map(t=>`<div class="item"><div><b>${t[1]}</b><small>${t[2]}</small></div>
 <button class="act" ${S.tasks[t[0]]?'disabled':''} onclick="doTask('${t[0]}')">${S.tasks[t[0]]?'Done ✓':'Start'}</button></div>`).join('');}
