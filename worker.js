@@ -12,6 +12,12 @@ async function join(env,id,inv,name,username){
  await ensure(env);
  const old=await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
  if(old){
+  inv=String(inv||'').replace('ref_','');
+  if(!old.inviter&&inv&&inv!==id){
+   const iu=await env.DB.prepare('SELECT id FROM users WHERE id=?').bind(inv).first();
+   if(iu){await env.DB.prepare('UPDATE users SET inviter=? WHERE id=?').bind(inv,id).run();
+   await env.DB.prepare('UPDATE users SET points=points+5000 WHERE id=?').bind(inv).run();old.inviter=inv;}
+  }
   if(name||username)await env.DB.prepare('UPDATE users SET name=COALESCE(?,name),username=COALESCE(?,username) WHERE id=?').bind(name||null,username||null,id).run();
   return old;
  }
@@ -31,13 +37,23 @@ export default{async fetch(req,env){
   const up=await req.json().catch(()=>({}));
   const msg=up.message;
   if(msg&&msg.from){
-   const m=(msg.text||'').match(/ref_(\d+)/);
+   const txt=msg.text||'';
+   if((txt.startsWith('/stats')||txt.startsWith('/admin'))&&String(msg.from.id)==='6791612737'){
+    const t=await env.DB.prepare('SELECT COUNT(*) c,COALESCE(SUM(points),0) p FROM users').first();
+    const d=await env.DB.prepare('SELECT COUNT(*) c FROM users WHERE created>?').bind(Date.now()-86400000).first();
+    const top=await env.DB.prepare('SELECT id,points,name,username FROM users ORDER BY points DESC LIMIT 10').all();
+    let text='📊 VEXORA Tap stats\nTotal users: '+t.c+'\nJoined last 24h: '+d.c+'\nTotal points: '+Math.floor(t.p).toLocaleString()+'\n\nTop players:\n';
+    top.results.forEach((u,i)=>{text+=(i+1)+'. '+(u.username?'@'+u.username:(u.name||u.id))+' — '+Math.floor(u.points).toLocaleString()+'\n';});
+    await fetch('https://api.telegram.org/bot'+env.BOT_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:msg.chat.id,text:text})});
+    return out({ok:true});
+   }
+   const m=txt.match(/ref_(\d+)/);
    await join(env,String(msg.from.id),m?m[1]:'',msg.from.first_name||'',msg.from.username||'');
    await fetch('https://api.telegram.org/bot'+env.BOT_TOKEN+'/sendMessage',{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({chat_id:msg.chat.id,
      text:'Welcome to VEXORA Tap 👆\nYou got 5,000 points for joining! Tap the coin, earn points, invite friends and earn 5% commission on their taps!',
-     reply_markup:{inline_keyboard:[[{text:'🎮 Play VEXORA Tap',web_app:{url:'https://dearone121-create.github.io/vexora-site/tap.html'}}]]}})
+     reply_markup:{inline_keyboard:[[{text:'🎮 Play VEXORA Tap',web_app:{url:'https://vexorachain.com/tap.html'}}]]}})
    });
   }
   return out({ok:true});

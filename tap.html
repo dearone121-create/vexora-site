@@ -238,27 +238,29 @@ async function addVXR(){
  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
  if(!uid)return;
  const inv=(tg.initDataUnsafe.start_param||'').replace('ref_','');
- let lastSync=null,lastState='';
- function myState(){return JSON.stringify({boosts:S.boosts,perTap:S.perTap,auto:S.auto,maxEnergy:S.maxEnergy,tasks:S.tasks});}
+ let lastSync=null,lastState='',base=null;
+ function myState(){return JSON.stringify({boosts:S.boosts,perTap:S.perTap,auto:S.auto,maxEnergy:S.maxEnergy,tasks:S.tasks,energy:S.energy,taps:S.taps,daily:S.daily,streak:S.streak,refills:S.refills,refillDay:S.refillDay});}
  function sync(){
-  const delta=lastSync===null?0:S.points-lastSync;
+  const delta=base===null?0:S.points-base;
   const st=myState();
-  if(st!==lastState&&lastState!==''){S.stateTime=Date.now();}
+  S.stateTime=Date.now();
   lastState=st;
-  fetch(API+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),points:S.points,delta:delta,first:lastSync===null,state:st,stateTime:S.stateTime||0})})
+  fetch(API+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),points:S.points,delta:delta,first:false,state:st,stateTime:S.stateTime||0})})
   .then(r=>r.json()).then(d=>{
-    if(typeof d.points==='number'){S.points=d.points;lastSync=d.points;}
+    if(typeof d.points==='number'){S.points=d.points;base=d.points;lastSync=d.points;}
     if(d.state&&d.stateTime>(S.stateTime||0)){
-      try{const o=JSON.parse(d.state);S.boosts=o.boosts||{};S.perTap=o.perTap||1;S.auto=o.auto||0;S.maxEnergy=o.maxEnergy||1000;S.tasks=o.tasks||{};S.stateTime=d.stateTime;lastState=myState();if(window.renderBoosts)renderBoosts();}catch(e){}
+      try{const o=JSON.parse(d.state);S.boosts=o.boosts||{};S.perTap=o.perTap||1;S.auto=o.auto||0;S.maxEnergy=o.maxEnergy||1000;S.tasks=o.tasks||{};if(typeof o.energy==='number')S.energy=o.energy;S.taps=o.taps||S.taps;S.daily=o.daily||S.daily;S.streak=o.streak||S.streak;if(typeof o.refills==='number')S.refills=o.refills;S.refillDay=o.refillDay||S.refillDay;const secs=Math.min(Math.max((Date.now()-d.stateTime)/1000,0),86400);S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(secs/5));const g=Math.floor(secs*(50+S.auto)/3600);if(g>0)S.points+=g;S.stateTime=d.stateTime;lastState=myState();if(window.renderBoosts)renderBoosts();}catch(e){}
     }
     if(typeof d.friends==='number'){S.friends=d.friends;const f=document.getElementById('friendCount');if(f)f.textContent=d.friends;}
     save();show();
   }).catch(()=>{});
  }
  fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv,name:(tg.initDataUnsafe.user.first_name||''),username:(tg.initDataUnsafe.user.username||'')})})
- .then(()=>sync()).catch(()=>{});
+ .then(r=>r.json()).then(d=>{if(typeof d.points==='number')base=d.points;sync();}).catch(()=>{});
  let pending=0;
  document.addEventListener('click',e=>{if(e.target.closest('#coin'))pending++;},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)sync();});
+ window.addEventListener('beforeunload',()=>sync());
  setInterval(()=>{
    sync();
    if(!pending)return;
