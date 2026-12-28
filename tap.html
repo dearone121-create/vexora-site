@@ -249,14 +249,14 @@ async function addVXR(){
   .then(r=>r.json()).then(d=>{
     if(typeof d.points==='number'){S.points=d.points;base=d.points;lastSync=d.points;}
     if(d.state&&d.stateTime>(S.stateTime||0)){
-      try{const o=JSON.parse(d.state);S.boosts=o.boosts||{};S.perTap=o.perTap||1;S.auto=o.auto||0;S.maxEnergy=o.maxEnergy||1000;S.tasks=o.tasks||{};if(typeof o.energy==='number')S.energy=o.energy;S.taps=o.taps||S.taps;S.daily=o.daily||S.daily;S.streak=o.streak||S.streak;if(typeof o.refills==='number')S.refills=o.refills;S.refillDay=o.refillDay||S.refillDay;const secs=Math.min(Math.max((Date.now()-d.stateTime)/1000,0),86400);S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(secs/5));const g=Math.floor(secs*(50+S.auto)/3600);if(g>0)S.points+=g;S.stateTime=d.stateTime;lastState=myState();if(window.renderBoosts)renderBoosts();}catch(e){}
+      try{const o=JSON.parse(d.state);S.boosts=o.boosts||{};S.perTap=o.perTap||1;S.auto=o.auto||0;S.maxEnergy=o.maxEnergy||1000;S.tasks=o.tasks||{};if(typeof o.energy==='number')S.energy=o.energy;S.taps=o.taps||S.taps;S.daily=o.daily||S.daily;S.streak=o.streak||S.streak;if(typeof o.refills==='number')S.refills=o.refills;S.refillDay=o.refillDay||S.refillDay;const secs=Math.min(Math.max((Date.now()-d.stateTime)/1000,0),86400);S.energy=Math.min(S.maxEnergy,S.energy+Math.floor(secs/5));S.stateTime=d.stateTime;lastState=myState();if(window.renderBoosts)renderBoosts();}catch(e){}
     }
     if(typeof d.friends==='number'){S.friends=d.friends;const f=document.getElementById('friendCount');if(f)f.textContent=d.friends;}
     save();show();
   }).catch(()=>{});
  }
  fetch(API+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:String(uid),inviter:inv,name:(tg.initDataUnsafe.user.first_name||''),username:(tg.initDataUnsafe.user.username||'')})})
- .then(r=>r.json()).then(d=>{if(typeof d.points==='number')base=d.points;sync();}).catch(()=>{});
+ .then(r=>r.json()).then(d=>{if(typeof d.points==='number'){S.points=d.points+(S.offlineGain||0);S.offlineGain=0;base=d.points;save();show();}sync();}).catch(()=>{});
  let pending=0;
  document.addEventListener('click',e=>{if(e.target.closest('#coin'))pending++;},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)sync();});
@@ -332,7 +332,7 @@ async function addVXR(){
  if(S.lastSeen){
   const secs=Math.min((now-S.lastSeen)/1000,24*3600);
   const gain=Math.floor(secs*(50+S.auto)/3600);
-  if(gain>0){S.points+=gain;setTimeout(()=>alert('🤖 Auto bot earned +'+gain.toLocaleString()+' points while you were away!'),800);}
+  if(gain>0){S.offlineGain=gain;S.points+=gain;setTimeout(()=>alert('🤖 Auto bot earned +'+gain.toLocaleString()+' points while you were away!'),800);}
  }
  S.lastSeen=now;save();show();
  setInterval(()=>{S.lastSeen=Date.now();save();},5000);
