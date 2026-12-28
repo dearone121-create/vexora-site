@@ -53,7 +53,7 @@ export default{async fetch(req,env){
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({chat_id:msg.chat.id,
      text:'Welcome to VEXORA Tap 👆\nYou got 5,000 points for joining! Tap the coin, earn points, invite friends and earn 5% commission on their taps!',
-     reply_markup:{inline_keyboard:[[{text:'🎮 Play VEXORA Tap',web_app:{url:'https://vexorachain.com/tap.html'}}]]}})
+     reply_markup:{inline_keyboard:[[{text:'🎮 Play VEXORA Tap',web_app:{url:'https://vexorachain.com/tap.html?v=3'}}]]}})
    });
   }
   return out({ok:true});
