@@ -23,8 +23,10 @@ async function join(env,id,inv,name,username){
  }
  inv=String(inv||'').replace('ref_','');
  if(inv===id)inv='';
- const invUser=inv?await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(inv).first():null;
- if(!invUser)inv='';
+ if(inv){
+  const invUser=await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(inv).first();
+  if(!invUser)await env.DB.prepare('INSERT INTO users (id,inviter,points,created) VALUES (?,?,?,?)').bind(inv,null,5000,Date.now()).run();
+ }
  await env.DB.prepare('INSERT INTO users (id,inviter,points,created,name,username) VALUES (?,?,?,?,?,?)').bind(id,inv||null,5000,Date.now(),name||null,username||null).run();
  if(inv)await env.DB.prepare('UPDATE users SET points=points+5000 WHERE id=?').bind(inv).run();
  return {id,inviter:inv||null,points:5000};
@@ -48,11 +50,11 @@ export default{async fetch(req,env){
     return out({ok:true});
    }
    const m=txt.match(/ref_(\d+)/);
-   await join(env,String(msg.from.id),m?m[1]:'',msg.from.first_name||'',msg.from.username||'');
+   const joined=await join(env,String(msg.from.id),m?m[1]:'',msg.from.first_name||'',msg.from.username||'');
    await fetch('https://api.telegram.org/bot'+env.BOT_TOKEN+'/sendMessage',{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({chat_id:msg.chat.id,
-     text:'Welcome to VEXORA Tap 👆\nYou got 5,000 points for joining! Tap the coin, earn points, invite friends and earn 5% commission on their taps!',
+     text:'Welcome to VEXORA Tap 👆\nYou got 5,000 points for joining!'+(joined.inviter?'\n✅ You joined through an invite link.':'')+'\nTap the coin, earn points, invite friends and earn 5% commission on their taps!',
      reply_markup:{inline_keyboard:[[{text:'🎮 Play VEXORA Tap',web_app:{url:'https://vexorachain.com/tap.html?v=3'}}]]}})
    });
   }

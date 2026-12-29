@@ -237,7 +237,7 @@ async function addVXR(){
  const tg=window.Telegram&&Telegram.WebApp;
  const uid=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id;
  if(!uid)return;
- const inv=(tg.initDataUnsafe.start_param||'').replace('ref_','');
+ const inv=((tg.initDataUnsafe.start_param||'')||new URLSearchParams(location.search).get('ref')||'').replace('ref_','');
  let lastSync=null,lastState='',base=null;
  function myState(){return JSON.stringify({boosts:S.boosts,perTap:S.perTap,auto:S.auto,maxEnergy:S.maxEnergy,tasks:S.tasks,energy:S.energy,taps:S.taps,daily:S.daily,streak:S.streak,refills:S.refills,refillDay:S.refillDay});}
  function sync(){
