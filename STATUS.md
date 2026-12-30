@@ -76,3 +76,5 @@ X: https://x.com/vexorachain
 - CoinMarketCap listing application submitted 17 Dec 2026, ticket 1486484
 - CoinGecko request ID CL1712260029, status Pending
 - GeckoTerminal token info update is paid ($200 Fast Pass), not submitted
+
+- 2026-12-30: CoinGecko CL2812260052 rejected, criteria not met. Resubmit after 2027-01-11.
