@@ -6,7 +6,7 @@ Website: https://dearone121-create.github.io/vexora-site/
 
 Telegram Channel: https://t.me/VEXORACRYPTOPROJECT
 
-Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
+Telegram Group: https://t.me/VEXORACHAINCOMMUNITY
 
 ## Official Contracts
 

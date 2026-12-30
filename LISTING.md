@@ -15,7 +15,7 @@ BNB Explorer: https://bscscan.com/token/0x899c3d3470Cd0398a46A21E4c8997865444653
 Website: https://dearone121-create.github.io/vexora-site/
 Whitepaper: https://dearone121-create.github.io/vexora-site/whitepaper.html
 Telegram Channel: https://t.me/VEXORACRYPTOPROJECT
-Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
+Telegram Group: https://t.me/VEXORACHAINCOMMUNITY
 GitHub: https://github.com/dearone121-create/vexora-site
 
 Markets:

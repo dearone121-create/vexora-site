@@ -23,7 +23,7 @@ Treasury: 0x09146b162247CAe9DD7C137F9bE7eB291c78C4ED
 ## Links
 Website: https://dearone121-create.github.io/vexora-site/
 Telegram Channel: https://t.me/VEXORACRYPTOPROJECT
-Telegram Group: https://t.me/VEXORACRYPTOPROJECTGROUP
+Telegram Group: https://t.me/VEXORACHAINCOMMUNITY
 
 - Tokenomics distribution done on Ethereum and BNB Chain, wallets published on website
 
