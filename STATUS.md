@@ -79,3 +79,4 @@ X: https://x.com/vexorachain
 
 - 2026-12-30: CoinGecko CL2812260052 rejected, criteria not met. Resubmit after 2027-01-11.
 - 2026-12-31: Etherscan and BscScan token info rejected twice, lack of information/activity. Retry after holders grow.
+- Own chain: Besu QBFT, chainId 202612, 1 validator on laptop, block 24242 on 2026-12-31, no public RPC or explorer yet.
