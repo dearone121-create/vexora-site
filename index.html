@@ -26,6 +26,16 @@ h2{color:#67e7db}
 .stat span{color:#93a5bf;font-size:13px}
 footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad}
 @media(max-width:640px){h1{font-size:42px}}
+
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+nav a{color:#b4c0d3;text-decoration:none;font-size:14px}
+nav a:hover{color:#67e7db}
+.card{transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:#3d5a80}
+h2{border-left:4px solid #67e7db;padding-left:12px}
+.hero-logo{filter:drop-shadow(0 0 35px rgba(103,231,219,.65));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -34,10 +44,13 @@ footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad
     <img src="logo.svg" alt="VEXORA Logo" style="width:55px;height:55px;object-fit:contain">
     <div class="logo">VEXORA</div>
   </div>
+<nav>
+<a href="#about">About</a><a href="#game">Tap Game</a><a href="#buy">How to Buy</a><a href="#claim">Free Claim</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="urdu.html">اردو</a>
+</nav>
 </header>
 <main>
 <div class="tag">ETHEREUM + BNB CHAIN • VXR</div>
-<img src="logo.svg" alt="VEXORA logo" style="width:130px;height:130px;display:block;margin:10px auto">
+<img class="hero-logo" src="logo.svg" alt="VEXORA logo" style="width:150px;height:150px;display:block;margin:25px auto">
 <h1>Welcome to <span>VEXORA</span></h1>
 <p>A community token on Ethereum and BNB Smart Chain. Fixed supply, verified contracts, team vesting, multisig treasury and a Telegram tap-to-earn game.</p>
 <div class="stats">
@@ -62,20 +75,20 @@ footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad
 
 
 <div class="card">
-<h2>About VEXORA</h2>
+<h2 id="about">About VEXORA</h2>
 <p>VEXORA (VXR) is a community-driven token project built on Ethereum and BNB Smart Chain. VXR has a fixed supply of 1,000,000,000 tokens on each chain, with verified smart contracts, a multisig treasury, team vesting, and a community allowlist claim.</p>
 <p>The goal of VEXORA is simple: build an active community first, and give that community real ways to earn and use VXR. That is why the project runs a free allowlist claim, a Telegram tap-to-earn game, invite rewards, and regular community updates.</p>
 </div>
 
 <div class="card">
-<h2>VEXORA Tap Game</h2>
+<h2 id="game">VEXORA Tap Game</h2>
 <p>VEXORA Tap is our official Telegram game. Players tap the coin to earn points, upgrade boosts, climb ranks from Bronze to Legend, and invite friends to earn commission across six invite stages.</p>
 <p>Points earned in the game are planned to convert into VXR rewards for active players. The game runs fully inside Telegram, with live leaderboards, player profiles and reward wallets.</p>
 <p><a class="button" href="https://t.me/VEXORATapBot">Play VEXORA Tap on Telegram</a></p>
 </div>
 
 <div class="card">
-<h2>How to Buy VXR</h2>
+<h2 id="buy">How to Buy VXR</h2>
 <p><b>On Ethereum:</b> open Uniswap, connect your wallet, paste the VXR contract address, and swap ETH for VXR. The Uniswap V4 ETH/VXR pool is live.</p>
 <p><b>On BNB Smart Chain:</b> VXR is also available on BNB Chain. Always check the contract address on this website before buying.</p>
 <p><b>On MintMe:</b> VXR is listed on MintMe, where you can buy and trade VXR with MINTME coins.</p>
@@ -91,7 +104,7 @@ footer{padding:30px;text-align:center;border-top:1px solid #26334b;color:#8796ad
 </div>
 
 <div class="card">
-<h2>Community Claim</h2>
+<h2 id="claim">Community Claim</h2>
 <img src="banner-1000.png" alt="VEXORA Free Allowlist - Claim 1,000 VXR" style="width:100%;max-width:900px;border-radius:16px;display:block;margin:16px auto">
 <p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfqjzDgeIgoXU2Qd5kkS8uioohQLJm8eFwqYntnFMbdI42X_Q/viewform" target="_blank" rel="noopener">Join Free Allowlist - 1,000 VXR</a></p>
 <p>Fill the form with your wallet address, X username and Telegram username. Never enter your seed phrase or private key. We will never ask for payment.</p>
@@ -138,7 +151,7 @@ Claim Opening Soon</button>
 
 
 <div class="card">
-<h2>VEXORA Tokenomics Distribution</h2>
+<h2 id="tokenomics">VEXORA Tokenomics Distribution</h2>
 <p>Total Supply: <b>1,000,000,000 VXR</b></p>
 <p><b>Allocation Implemented On-Chain</b></p>
 
@@ -198,7 +211,7 @@ Claim Opening Soon</button>
 </div>
 
 <div class="card">
-<h2>Our Roadmap</h2>
+<h2 id="roadmap">Our Roadmap</h2>
 <p>Phase 1: Token deployment and contract verification — completed.</p>
 <p>Phase 2: Website and public information — in progress.</p>
 <p>Phase 3: Community development — planned.</p>
