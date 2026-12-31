@@ -78,3 +78,4 @@ X: https://x.com/vexorachain
 - GeckoTerminal token info update is paid ($200 Fast Pass), not submitted
 
 - 2026-12-30: CoinGecko CL2812260052 rejected, criteria not met. Resubmit after 2027-01-11.
+- 2026-12-31: Etherscan and BscScan token info rejected twice, lack of information/activity. Retry after holders grow.
